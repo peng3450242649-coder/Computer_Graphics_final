@@ -1,0 +1,20 @@
+[
+  {
+    "file": "corridor060_seed12_smooth.mp4",
+    "frames": 469,
+    "duration_seconds": 15.633333333333333,
+    "display_positions": 321,
+    "method_position_checks": 963,
+    "exact_round_endpoint_checks": 99,
+    "source_hashes_passed": true
+  },
+  {
+    "file": "narrow_seed42_smooth.mp4",
+    "frames": 509,
+    "duration_seconds": 16.966666666666665,
+    "display_positions": 361,
+    "method_position_checks": 1083,
+    "exact_round_endpoint_checks": 111,
+    "source_hashes_passed": true
+  }
+]

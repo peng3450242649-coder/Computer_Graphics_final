@@ -1,0 +1,7 @@
+Command: conda cg_tree Python -X utf8 -m unittest discover -s tests -v
+Captured result from this development run:
+Ran 30 tests in 1.977s
+OK
+27 previous tests plus 3 foliage geometry, replay and wall-filter tests.
+Subsequent camera and skeleton-toggle fixes verified using real OpenGL; see render_verification.json.
+Final compileall and git diff --check passed.

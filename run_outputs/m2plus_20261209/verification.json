@@ -1,0 +1,17 @@
+{
+  "verified_runs": 240,
+  "open_exact_pairs": 30,
+  "old_M2_exact_pairs": 90,
+  "replayed_arrays_per_method": 8,
+  "M2plus_decision_events": 46910,
+  "outcomes": {
+    "accepted": 5628,
+    "all_blocked": 41282
+  },
+  "feasible_choices_different_from_first": 2285,
+  "max_scalar_score_excess": 2.220446049250313e-16,
+  "parent_assignment_reconstructed": true,
+  "scalar_collision_checked": true,
+  "source_snapshot_hashes_passed": true,
+  "evaluation_points_not_passed_to_generator": true
+}

@@ -1,3 +1,6 @@
+﻿.build_deps/
+/tmp/
 .venv/
 __pycache__/
 *.py[cod]
+**/candidate*.pptx*

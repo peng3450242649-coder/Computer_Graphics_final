@@ -1,0 +1,6 @@
+﻿scene,seed,M2_only_points,M1_only_points,both_points,neither_points,net_coverage_pp,lower_half_net_points,upper_half_net_points,attraction_points_inside_walls,M1_remaining_inside_walls,M1_remaining_outside_walls,M1_blocked_proposals,M1_redirected_proposals,M2_remaining_inside_walls,M2_remaining_outside_walls,M2_blocked_proposals,M2_redirected_proposals
+open,42,0,0,3483,1517,0.0,0,0,0,0,0,0,0,0,0,0,0
+one-wall,1,767,644,2911,678,2.46,112,11,16,1,2,174,0,0,0,124,28
+one-wall,5,541,793,2830,836,-5.04,6,-258,18,1,9,117,0,0,4,178,30
+narrow,2,799,631,2875,695,3.36,57,111,54,0,9,470,0,0,4,681,87
+narrow,4,673,845,2609,873,-3.44,-101,-71,77,3,8,489,0,0,16,645,69

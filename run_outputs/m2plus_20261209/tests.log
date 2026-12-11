@@ -1,0 +1,5 @@
+﻿Command: conda cg_tree Python -X utf8 -m unittest discover -s tests -v
+Executed before the new-seed experiment; captured result:
+Ran 27 tests in 1.925s
+OK
+All 25 previous tests retained; 2 new M2+ tests cover score/tie/collision selection and open/traced equivalence.

@@ -1,0 +1,34 @@
+{
+  "actual_opengl_views": [
+    {
+      "scene": "offset-walls",
+      "seed": 200,
+      "methods": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "obstacles": 2
+    },
+    {
+      "scene": "l-corner",
+      "seed": 200,
+      "methods": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "obstacles": 2
+    },
+    {
+      "scene": "partial-screen",
+      "seed": 200,
+      "methods": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "obstacles": 1
+    }
+  ]
+}

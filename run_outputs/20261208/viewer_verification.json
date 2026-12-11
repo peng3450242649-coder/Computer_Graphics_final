@@ -1,0 +1,26 @@
+[
+  {
+    "scene": "open",
+    "path": "D:\\计算机图形学\\final_project\\run_outputs\\20261208\\viewer_screenshots\\open_seed42.png",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene": "one-wall",
+    "path": "D:\\计算机图形学\\final_project\\run_outputs\\20261208\\viewer_screenshots\\one-wall_seed42.png",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene": "narrow",
+    "path": "D:\\计算机图形学\\final_project\\run_outputs\\20261208\\viewer_screenshots\\narrow_seed42.png",
+    "size": [
+      1280,
+      720
+    ]
+  }
+]

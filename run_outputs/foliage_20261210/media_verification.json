@@ -1,0 +1,18 @@
+[
+  {
+    "video": "corridor060_seed12_leaves.mp4",
+    "frames": 305,
+    "method_rounds_checked": 99,
+    "source_hashes_passed": true,
+    "leaf_counts_match_visible_geometry": true,
+    "decode_passed": true
+  },
+  {
+    "video": "narrow_seed42_leaves.mp4",
+    "frames": 325,
+    "method_rounds_checked": 111,
+    "source_hashes_passed": true,
+    "leaf_counts_match_visible_geometry": true,
+    "decode_passed": true
+  }
+]

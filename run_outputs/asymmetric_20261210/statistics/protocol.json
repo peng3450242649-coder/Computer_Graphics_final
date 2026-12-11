@@ -1,0 +1,11 @@
+{
+  "method": "paired percentile bootstrap of seed-level mean differences",
+  "confidence": 0.95,
+  "resamples": 20000,
+  "random_generator": "PCG64",
+  "seed": 20261209,
+  "quantile_method": "linear",
+  "paired_csv_sha256": "e00677fe0138601cc8fb48fd845a723eb8eb7147cdc9470323e8b007193c7426",
+  "seed_order": "ascending within each scene",
+  "numpy": "2.3.5"
+}

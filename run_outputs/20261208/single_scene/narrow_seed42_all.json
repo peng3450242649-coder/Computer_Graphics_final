@@ -1,0 +1,99 @@
+{
+  "scene": "narrow",
+  "seed": 42,
+  "random_generator": "PCG64",
+  "attraction_points": 600,
+  "seed_nodes": 9,
+  "crown_center": [
+    0.0,
+    0.0,
+    3.65
+  ],
+  "crown_radii": [
+    1.65,
+    1.3,
+    1.7
+  ],
+  "obstacles": [
+    {
+      "lower": [
+        0.42,
+        -1.55,
+        0.0
+      ],
+      "upper": [
+        0.57,
+        1.55,
+        4.5
+      ]
+    },
+    {
+      "lower": [
+        -0.57,
+        -1.55,
+        0.0
+      ],
+      "upper": [
+        -0.42,
+        1.55,
+        4.5
+      ]
+    }
+  ],
+  "growth_parameters": {
+    "step_length": 0.22,
+    "influence_radius": 1.12,
+    "removal_distance": 0.38,
+    "max_iterations": 120
+  },
+  "redirection_angles_degrees": [
+    15,
+    30,
+    45,
+    60
+  ],
+  "redirection_azimuths_per_angle": 8,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "methods": {
+    "M0": {
+      "nodes": 223,
+      "total_edges": 222,
+      "new_edges": 214,
+      "rounds": 20,
+      "termination": "no_segments_added",
+      "remaining_attraction_points": 0,
+      "intersecting_new_edges": 34,
+      "intersection_rate": 0.1588785046728972,
+      "blocked_proposals": 0,
+      "redirected_proposals": 0,
+      "duplicate_proposals": 0
+    },
+    "M1": {
+      "nodes": 207,
+      "total_edges": 206,
+      "new_edges": 198,
+      "rounds": 36,
+      "termination": "no_segments_added",
+      "remaining_attraction_points": 15,
+      "intersecting_new_edges": 0,
+      "intersection_rate": 0.0,
+      "blocked_proposals": 436,
+      "redirected_proposals": 0,
+      "duplicate_proposals": 11
+    },
+    "M2": {
+      "nodes": 237,
+      "total_edges": 236,
+      "new_edges": 228,
+      "rounds": 32,
+      "termination": "no_segments_added",
+      "remaining_attraction_points": 8,
+      "intersecting_new_edges": 0,
+      "intersection_rate": 0.0,
+      "blocked_proposals": 511,
+      "redirected_proposals": 62,
+      "duplicate_proposals": 4
+    }
+  }
+}

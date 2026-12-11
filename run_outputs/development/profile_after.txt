@@ -1,0 +1,28 @@
+         137309 function calls (137301 primitive calls) in 0.192 seconds
+
+   Ordered by: cumulative time
+   List reduced from 78 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.007    0.007    0.192    0.192 sca.py:76(grow)
+      511    0.017    0.000    0.167    0.000 collision.py:76(redirected_endpoint)
+     1022    0.060    0.000    0.069    0.000 collision.py:59(segments_intersect_aabb)
+     1022    0.021    0.000    0.066    0.000 numeric.py:1556(cross)
+     3066    0.011    0.000    0.041    0.000 numeric.py:1482(moveaxis)
+     6132    0.016    0.000    0.025    0.000 numeric.py:1420(normalize_axis_tuple)
+      690    0.001    0.000    0.012    0.000 collision.py:55(intersects_obstacles)
+  923/915    0.001    0.000    0.012    0.000 {built-in method builtins.any}
+     1848    0.001    0.000    0.010    0.000 collision.py:56(<genexpr>)
+     1158    0.006    0.000    0.009    0.000 collision.py:36(segment_intersects_aabb)
+     2044    0.005    0.000    0.006    0.000 numeric.py:171(ones)
+      616    0.003    0.000    0.006    0.000 _linalg.py:2623(norm)
+      544    0.001    0.000    0.004    0.000 numeric.py:680(flatnonzero)
+    12264    0.003    0.000    0.004    0.000 numeric.py:1469(<genexpr>)
+       32    0.002    0.000    0.004    0.000 sca.py:62(_nearest_nodes)
+    23860    0.004    0.000    0.004    0.000 {built-in method builtins.len}
+     1055    0.001    0.000    0.003    0.000 fromnumeric.py:51(_wrapfunc)
+      511    0.002    0.000    0.003    0.000 _twodim_base_impl.py:176(eye)
+      511    0.001    0.000    0.003    0.000 fromnumeric.py:1348(argmin)
+     9198    0.002    0.000    0.002    0.000 {built-in method numpy.lib.array_utils.normalize_axis_index}
+
+

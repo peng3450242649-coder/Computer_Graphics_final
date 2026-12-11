@@ -1,0 +1,37 @@
+{
+  "frames_verified": 1800,
+  "completed_node_checks": 5400,
+  "stage_frame_counts": [
+    240,
+    300,
+    300,
+    240,
+    480,
+    240
+  ],
+  "source_files_verified": 7,
+  "full_decode_frame_count": 1800,
+  "codec": "h264",
+  "resolution": [
+    1600,
+    900
+  ],
+  "fps": 30,
+  "seconds": 60,
+  "decision_panels": [
+    {
+      "round": 6,
+      "parent": 15,
+      "first_feasible": 28,
+      "outcome": "accepted"
+    },
+    {
+      "round": 8,
+      "parent": 20,
+      "first_feasible": null,
+      "outcome": "all_blocked"
+    }
+  ],
+  "metadata_note": "round and completed_nodes describe the comparison owner state; decision panels show the event round and its pre-round local geometry instead.",
+  "extracted_review_frames": 6
+}

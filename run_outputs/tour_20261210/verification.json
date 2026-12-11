@@ -1,0 +1,132 @@
+{
+  "states": [
+    {
+      "seconds": 0.0,
+      "stage": 0,
+      "scene": "open",
+      "seed": 42,
+      "round": 20.0,
+      "candidates": null
+    },
+    {
+      "seconds": 7.99,
+      "stage": 0,
+      "scene": "open",
+      "seed": 42,
+      "round": 20.0,
+      "candidates": null
+    },
+    {
+      "seconds": 8.0,
+      "stage": 1,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": null
+    },
+    {
+      "seconds": 17.99,
+      "stage": 1,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": null
+    },
+    {
+      "seconds": 18.0,
+      "stage": 2,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": 0
+    },
+    {
+      "seconds": 22.0,
+      "stage": 2,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": 16
+    },
+    {
+      "seconds": 27.99,
+      "stage": 2,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": 32
+    },
+    {
+      "seconds": 28.0,
+      "stage": 3,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": 0
+    },
+    {
+      "seconds": 32.0,
+      "stage": 3,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": 24
+    },
+    {
+      "seconds": 35.99,
+      "stage": 3,
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36.0,
+      "candidates": 32
+    },
+    {
+      "seconds": 36.0,
+      "stage": 4,
+      "scene": "corridor-0.60",
+      "seed": 12,
+      "round": 0.0,
+      "candidates": null
+    },
+    {
+      "seconds": 42.0,
+      "stage": 4,
+      "scene": "corridor-0.60",
+      "seed": 12,
+      "round": 12.307692307692308,
+      "candidates": null
+    },
+    {
+      "seconds": 51.99,
+      "stage": 4,
+      "scene": "corridor-0.60",
+      "seed": 12,
+      "round": 32.0,
+      "candidates": null
+    },
+    {
+      "seconds": 52.0,
+      "stage": 5,
+      "scene": "corridor-0.60",
+      "seed": 12,
+      "round": 32.0,
+      "candidates": null
+    },
+    {
+      "seconds": 60.0,
+      "stage": 5,
+      "scene": "corridor-0.60",
+      "seed": 12,
+      "round": 32.0,
+      "candidates": null
+    }
+  ],
+  "pause_resume_verified": true,
+  "replay_and_backward_seek_verified": true,
+  "end_holds": true,
+  "small_window_rendered": true,
+  "exit_decision_to_free_view_verified": true,
+  "decision_events_verified": 511,
+  "accepted_event": 6,
+  "accepted_candidate": 28
+}

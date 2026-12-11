@@ -1,0 +1,22 @@
+{
+  "same_benchmark_settings_and_sources": true,
+  "results": [
+    {
+      "focus": "All",
+      "before_median_ms": 99.43194998777471,
+      "after_median_ms": 39.00275001069531,
+      "reduction_percent": 60.77442912917754,
+      "before_p95_ms": 744.9080900143596,
+      "after_p95_ms": 131.8427849706495
+    },
+    {
+      "focus": "M2",
+      "before_median_ms": 44.09354997915216,
+      "after_median_ms": 6.840450019808486,
+      "reduction_percent": 84.48650647760792,
+      "before_p95_ms": 250.84230001084495,
+      "after_p95_ms": 31.33202502795029
+    }
+  ],
+  "notes": "Sampled wall time; not a claim of sustained FPS. Studio uses a different wall/transparency mode."
+}

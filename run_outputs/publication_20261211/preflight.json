@@ -1,0 +1,18 @@
+{
+  "verified_hash_entries": 908,
+  "historical_manifest_shared_docs_superseded": [
+    "code/DEMO.md",
+    "code/README.md",
+    "deliverables/README.md",
+    "DEVELOPMENT_PLAN.md",
+    "EXPERIMENT_LOG.md"
+  ],
+  "current_deliverables_inventory_all_verified": true,
+  "unit_tests_passed": 32,
+  "unit_test_seconds": 1.936,
+  "document_verification_passed": true,
+  "credential_pattern_matches": 0,
+  "publication_layout": "project root with code/, deliverables/, run_outputs/, output/",
+  "original_commit": "7ef0364df8ef5bf524312a55f4a8beada499b93e",
+  "native_powerpoint_execution_tested": false
+}

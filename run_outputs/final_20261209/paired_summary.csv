@@ -1,0 +1,4 @@
+﻿scene,seeds,mean_coverage_delta_pp,min_coverage_delta_pp,max_coverage_delta_pp,coverage_improved_seeds,coverage_equal_seeds,coverage_worse_seeds,mean_generation_delta_ms
+open,30,0.0,0.0,0.0,0,30,0,0.0012400036212056875
+one-wall,30,0.5393333333333333,-5.04,4.68,19,0,11,29.730489995563403
+narrow,30,0.2806666666666667,-5.08,5.54,14,0,16,155.7528700058659

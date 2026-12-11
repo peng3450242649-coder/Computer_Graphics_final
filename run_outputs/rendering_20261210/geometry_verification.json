@@ -1,0 +1,8 @@
+{
+  "branch_mesh_comparisons": 72,
+  "foliage_comparisons": 216,
+  "topology_attachments_slots_colors_exact": true,
+  "max_coordinate_error": 0.0,
+  "absolute_tolerance": 2e-14,
+  "source_files_unchanged": 182
+}

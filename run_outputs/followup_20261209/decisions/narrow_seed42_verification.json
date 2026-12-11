@@ -1,0 +1,22 @@
+{
+  "scene": "narrow",
+  "seed": 42,
+  "events": 511,
+  "outcomes": {
+    "accepted": 62,
+    "all_blocked": 449
+  },
+  "selected_examples": {
+    "accepted": 0,
+    "all_blocked": 4,
+    "duplicate_rejected": null
+  },
+  "exact_saved_geometry": true,
+  "scalar_collision_verification": true,
+  "timed": false,
+  "source_sha256": {
+    "sca.py": "5569598f9f284393e1c3cb0d815538d320af3d5991a11a4c081953ce1222e449",
+    "collision.py": "3c315b113dff29f4dd08fc70112957445e07c04fb7f6444f56a90a126d0ee335",
+    "decisions.py": "8426e862a33e36dfaddb343e946550a25b34735cbbccb8090f09a55ad6bee792"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "records": [
+    {
+      "name": "comparison_controls",
+      "position": 36.0,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 1559.5071999705397
+    },
+    {
+      "name": "camera_front",
+      "position": 36.0,
+      "panel": true,
+      "camera": "Front",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 544.1654999740422
+    },
+    {
+      "name": "camera_top",
+      "position": 36.0,
+      "panel": true,
+      "camera": "Top",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 487.28589998790994
+    },
+    {
+      "name": "camera_oblique",
+      "position": 36.0,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 495.11290004011244
+    },
+    {
+      "name": "growth_8.0",
+      "position": 8.0,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 619.5216999622062
+    },
+    {
+      "name": "growth_8.2",
+      "position": 8.2,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 411.5505000227131
+    },
+    {
+      "name": "growth_8.5",
+      "position": 8.5,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 506.0959999682382
+    },
+    {
+      "name": "growth_8.8",
+      "position": 8.8,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 425.27990002417937
+    },
+    {
+      "name": "growth_9.0",
+      "position": 9.0,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 522.2124999854714
+    },
+    {
+      "name": "comparison_clean",
+      "position": 36.0,
+      "panel": false,
+      "camera": "Oblique",
+      "focus": "All",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 578.9458000217564
+    },
+    {
+      "name": "single_rotated",
+      "position": 36.0,
+      "panel": true,
+      "camera": "Oblique",
+      "focus": "M2",
+      "size": [
+        1440,
+        900
+      ],
+      "two_ticks_and_capture_ms": 540.0659000151791
+    },
+    {
+      "name": "small_window",
+      "position": 36.0,
+      "panel": true,
+      "camera": "Front",
+      "focus": "M2",
+      "size": [
+        1024,
+        768
+      ],
+      "two_ticks_and_capture_ms": 338.77000003121793
+    },
+    {
+      "name": "analysis_restored",
+      "position": 9.0,
+      "panel": true,
+      "camera": "Front",
+      "focus": "M2",
+      "size": [
+        1024,
+        768
+      ],
+      "two_ticks_and_capture_ms": 489.190399996005
+    }
+  ],
+  "exact_endpoint_nodes_checked": true,
+  "source_files_unchanged": 91,
+  "camera_bases_checked": true,
+  "panel_restore_passed": true,
+  "single_rotation_passed": true,
+  "resize_rendered": true,
+  "analysis_restored": true,
+  "smooth_playback_to_final_passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "commit": "7ef0364df8ef5bf524312a55f4a8beada499b93e",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "tests_passed": 16,
+  "experiment_runs": 90,
+  "npz_archives": 30,
+  "exact_arrays": 730,
+  "close_arrays": 20,
+  "max_abs_float_difference": 2.1788126858268697e-15,
+  "npz_differences": [],
+  "non_timing_metric_differences": [],
+  "all_constrained_runs_collision_free": true,
+  "all_runs_terminated_without_iteration_limit": true
+}

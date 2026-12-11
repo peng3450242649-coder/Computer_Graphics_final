@@ -1,0 +1,15 @@
+{
+  "pdf_pages": 13,
+  "editable_slides": 16,
+  "native_tables": 9,
+  "quantitative_table_cells_including_headers_checked": 108,
+  "speaker_note_pages_checked": 16,
+  "m2plus_table_checked_against_source_csv": true,
+  "asymmetric_table_checked_against_source_csv": true,
+  "asymmetric_pdf_values_checked": true,
+  "historical_native_tables_preserved": 8,
+  "tour_files_identical": true,
+  "pdf_sha256": "851c2a4981161bfc14d5c9224833b5f475e45f4808c98e8787fa32af48c040a1",
+  "pptx_sha256": "11f60e8545762cc1c98b5a80792c83a4ed4253f874123b4e620fba697c78032a",
+  "native_powerpoint_execution_tested": false
+}

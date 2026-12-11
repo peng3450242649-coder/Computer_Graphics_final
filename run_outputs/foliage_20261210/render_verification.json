@@ -1,0 +1,203 @@
+{
+  "rendered_views": [
+    {
+      "image": "deliverables/foliage/narrow_comparison.png",
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36,
+      "focus": "All",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M0": 459,
+        "M1": 451,
+        "M2": 461
+      },
+      "resolution": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "image": "deliverables/foliage/narrow_round0.png",
+      "scene": "narrow",
+      "seed": 42,
+      "round": 0,
+      "focus": "All",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M0": 0,
+        "M1": 0,
+        "M2": 0
+      },
+      "resolution": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "image": "deliverables/foliage/narrow_midgrowth.png",
+      "scene": "narrow",
+      "seed": 42,
+      "round": 18,
+      "focus": "All",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M0": 457,
+        "M1": 276,
+        "M2": 250
+      },
+      "resolution": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "image": "deliverables/foliage/narrow_wood_only.png",
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36,
+      "focus": "All",
+      "garden": true,
+      "foliage": false,
+      "density": 5,
+      "leaves": {},
+      "resolution": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "image": "deliverables/foliage/narrow_analysis.png",
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36,
+      "focus": "All",
+      "garden": false,
+      "foliage": false,
+      "density": 5,
+      "leaves": {},
+      "resolution": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "image": "deliverables/foliage/narrow_M2.png",
+      "scene": "narrow",
+      "seed": 42,
+      "round": 36,
+      "focus": "M2",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M2": 461
+      },
+      "resolution": [
+        1200,
+        1055
+      ]
+    },
+    {
+      "image": "deliverables/foliage/open_M2_sparse.png",
+      "scene": "open",
+      "seed": 42,
+      "round": 20,
+      "focus": "M2",
+      "garden": true,
+      "foliage": true,
+      "density": 3,
+      "leaves": {
+        "M2": 345
+      },
+      "resolution": [
+        1200,
+        1055
+      ]
+    },
+    {
+      "image": "deliverables/foliage/open_M2_natural.png",
+      "scene": "open",
+      "seed": 42,
+      "round": 20,
+      "focus": "M2",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M2": 575
+      },
+      "resolution": [
+        1200,
+        1055
+      ]
+    },
+    {
+      "image": "deliverables/foliage/open_M2_lush.png",
+      "scene": "open",
+      "seed": 42,
+      "round": 20,
+      "focus": "M2",
+      "garden": true,
+      "foliage": true,
+      "density": 7,
+      "leaves": {
+        "M2": 805
+      },
+      "resolution": [
+        1200,
+        1055
+      ]
+    },
+    {
+      "image": "deliverables/foliage/one_wall_comparison.png",
+      "scene": "one-wall",
+      "seed": 1,
+      "round": 31,
+      "focus": "All",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M0": 518,
+        "M1": 552,
+        "M2": 560
+      },
+      "resolution": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "image": "deliverables/foliage/corridor060_comparison.png",
+      "scene": "corridor-0.60",
+      "seed": 12,
+      "round": 32,
+      "focus": "All",
+      "garden": true,
+      "foliage": true,
+      "density": 5,
+      "leaves": {
+        "M0": 480,
+        "M1": 50,
+        "M2": 384
+      },
+      "resolution": [
+        1600,
+        1000
+      ]
+    }
+  ],
+  "source_files_unchanged": 182,
+  "open_geometry_and_leaf_colors_equal": true,
+  "playback_to_final_passed": true,
+  "navigation_reproducible": true,
+  "initial_seed_has_no_leaves": true,
+  "analysis_skeleton_restored_after_garden_toggle": true
+}

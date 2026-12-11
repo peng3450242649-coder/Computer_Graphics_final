@@ -1,0 +1,7 @@
+﻿scene,seed,selection,M2plus_only_points,M2_only_points,delta_pp,image
+one-wall,121,maximum_delta,617,441,3.52,one-wall_seed121_maximum_delta.png
+one-wall,122,minimum_delta,557,698,-2.82,one-wall_seed122_minimum_delta.png
+narrow,116,maximum_delta,560,396,3.2800000000000002,narrow_seed116_maximum_delta.png
+narrow,114,minimum_delta,497,711,-4.28,narrow_seed114_minimum_delta.png
+corridor-0.60,119,maximum_delta,698,545,3.06,corridor-0.60_seed119_maximum_delta.png
+corridor-0.60,118,minimum_delta,490,665,-3.5,corridor-0.60_seed118_minimum_delta.png

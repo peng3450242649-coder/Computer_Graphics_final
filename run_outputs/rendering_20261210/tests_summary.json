@@ -1,0 +1,8 @@
+{
+  "command": "python -m unittest discover -s tests -v",
+  "cwd": "code",
+  "tests_run": 32,
+  "passed": true,
+  "elapsed_seconds": 1.984,
+  "evidence": "Summary of completed unittest tool output in this session"
+}

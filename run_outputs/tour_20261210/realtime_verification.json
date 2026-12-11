@@ -1,0 +1,38 @@
+{
+  "default_frame_pacing": true,
+  "no_user_input": true,
+  "finished_at_seconds": 60.0,
+  "wall_elapsed_seconds": 60.019785000011325,
+  "transitions": [
+    {
+      "stage": 1,
+      "wall_seconds": 0.30928489996585995,
+      "tour_seconds": 0.16375070001231506
+    },
+    {
+      "stage": 2,
+      "wall_seconds": 8.142003800021484,
+      "tour_seconds": 8.000121100049
+    },
+    {
+      "stage": 3,
+      "wall_seconds": 18.02783440001076,
+      "tour_seconds": 18.014128000009805
+    },
+    {
+      "stage": 4,
+      "wall_seconds": 28.258107399975415,
+      "tour_seconds": 28.244640100048855
+    },
+    {
+      "stage": 5,
+      "wall_seconds": 36.10381659999257,
+      "tour_seconds": 36.00101250002626
+    },
+    {
+      "stage": 6,
+      "wall_seconds": 53.36492720001843,
+      "tour_seconds": 53.24234640004579
+    }
+  ]
+}

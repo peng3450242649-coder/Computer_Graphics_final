@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-12-10",
+  "review": "All seven figures visually inspected; labels, comparison panels and case captions readable.",
+  "figures": {
+    "run_outputs/m2plus_20261209/cases/corridor-0.60_seed118_minimum_delta.png": "5036615e71a3443ca131891456b2d02af588735bdb99fed1da5be3eba31b7297",
+    "run_outputs/m2plus_20261209/cases/corridor-0.60_seed119_maximum_delta.png": "2d9f316563116e1be35a8ab75c2621ba5f973ac4d452ffbb30c1b5c631599af0",
+    "run_outputs/m2plus_20261209/cases/narrow_seed114_minimum_delta.png": "db41337ac0094a5c4985b16346544531601b783f9102aea615c66e74c7c684d6",
+    "run_outputs/m2plus_20261209/cases/narrow_seed116_maximum_delta.png": "7b9b843640e366bbaf26bdbce6506f6493ff0ae5d6dbca31c131969053c13e50",
+    "run_outputs/m2plus_20261209/cases/one-wall_seed121_maximum_delta.png": "b980ad448a78f4239351e72f82826c32ea467ec14bb67057b3b36dd43661acfa",
+    "run_outputs/m2plus_20261209/cases/one-wall_seed122_minimum_delta.png": "6358ba839b0060a51655bbcb3deae2f276849b09d056f13eef799ca63b803110",
+    "run_outputs/m2plus_20261209/paired_comparison.png": "a9601ac1a18e804ebd6334084db86d979608c7adabeebc698cab82d16ac90bcf"
+  }
+}

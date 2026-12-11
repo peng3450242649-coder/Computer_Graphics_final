@@ -1,0 +1,578 @@
+{
+  "scene": "narrow",
+  "seed": 42,
+  "source_results": "final_20261209",
+  "skeleton_sha256": "4a35db56d6537a8fc3115c5534d789e99b5c445db0df4b093bdbf2e6ad833eb3",
+  "runs_csv_sha256": "1b0f8ca50d5ddd73d3737d4265dd0ac88013ee714da60ab9acec6d836c02643c",
+  "resolution": [
+    1600,
+    900
+  ],
+  "fps": 30,
+  "frames": 325,
+  "duration_seconds": 10.833333333333334,
+  "decode_passed": true,
+  "geometry_regenerated": false,
+  "display_radius_only": true,
+  "decorative_foliage": true,
+  "leaf_density": 5,
+  "foliage_source": "current visible twig geometry; no evaluation points",
+  "foliage_wall_filter": "omit leaf and petiole when their combined AABB touches any wall",
+  "frame_schedule": [
+    {
+      "round": 0,
+      "first_frame": 0,
+      "frames": 60,
+      "decorative_leaves": {
+        "M0": 0,
+        "M1": 0,
+        "M2": 0
+      },
+      "visible_nodes": {
+        "M0": 9,
+        "M1": 9,
+        "M2": 9
+      }
+    },
+    {
+      "round": 1,
+      "first_frame": 60,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 5,
+        "M1": 5,
+        "M2": 5
+      },
+      "visible_nodes": {
+        "M0": 10,
+        "M1": 10,
+        "M2": 10
+      }
+    },
+    {
+      "round": 2,
+      "first_frame": 65,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 10,
+        "M1": 10,
+        "M2": 10
+      },
+      "visible_nodes": {
+        "M0": 11,
+        "M1": 11,
+        "M2": 11
+      }
+    },
+    {
+      "round": 3,
+      "first_frame": 70,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 15,
+        "M1": 15,
+        "M2": 15
+      },
+      "visible_nodes": {
+        "M0": 12,
+        "M1": 12,
+        "M2": 12
+      }
+    },
+    {
+      "round": 4,
+      "first_frame": 75,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 20,
+        "M1": 20,
+        "M2": 20
+      },
+      "visible_nodes": {
+        "M0": 14,
+        "M1": 14,
+        "M2": 14
+      }
+    },
+    {
+      "round": 5,
+      "first_frame": 80,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 34,
+        "M1": 34,
+        "M2": 34
+      },
+      "visible_nodes": {
+        "M0": 18,
+        "M1": 18,
+        "M2": 18
+      }
+    },
+    {
+      "round": 6,
+      "first_frame": 85,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 47,
+        "M1": 47,
+        "M2": 49
+      },
+      "visible_nodes": {
+        "M0": 23,
+        "M1": 22,
+        "M2": 23
+      }
+    },
+    {
+      "round": 7,
+      "first_frame": 90,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 64,
+        "M1": 60,
+        "M2": 65
+      },
+      "visible_nodes": {
+        "M0": 30,
+        "M1": 26,
+        "M2": 30
+      }
+    },
+    {
+      "round": 8,
+      "first_frame": 95,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 78,
+        "M1": 75,
+        "M2": 73
+      },
+      "visible_nodes": {
+        "M0": 41,
+        "M1": 31,
+        "M2": 37
+      }
+    },
+    {
+      "round": 9,
+      "first_frame": 100,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 100,
+        "M1": 89,
+        "M2": 78
+      },
+      "visible_nodes": {
+        "M0": 53,
+        "M1": 38,
+        "M2": 44
+      }
+    },
+    {
+      "round": 10,
+      "first_frame": 105,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 120,
+        "M1": 101,
+        "M2": 88
+      },
+      "visible_nodes": {
+        "M0": 65,
+        "M1": 46,
+        "M2": 54
+      }
+    },
+    {
+      "round": 11,
+      "first_frame": 110,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 151,
+        "M1": 120,
+        "M2": 102
+      },
+      "visible_nodes": {
+        "M0": 81,
+        "M1": 52,
+        "M2": 65
+      }
+    },
+    {
+      "round": 12,
+      "first_frame": 115,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 204,
+        "M1": 144,
+        "M2": 121
+      },
+      "visible_nodes": {
+        "M0": 101,
+        "M1": 59,
+        "M2": 76
+      }
+    },
+    {
+      "round": 13,
+      "first_frame": 120,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 271,
+        "M1": 177,
+        "M2": 149
+      },
+      "visible_nodes": {
+        "M0": 124,
+        "M1": 69,
+        "M2": 88
+      }
+    },
+    {
+      "round": 14,
+      "first_frame": 125,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 330,
+        "M1": 195,
+        "M2": 173
+      },
+      "visible_nodes": {
+        "M0": 148,
+        "M1": 77,
+        "M2": 101
+      }
+    },
+    {
+      "round": 15,
+      "first_frame": 130,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 376,
+        "M1": 214,
+        "M2": 192
+      },
+      "visible_nodes": {
+        "M0": 176,
+        "M1": 83,
+        "M2": 113
+      }
+    },
+    {
+      "round": 16,
+      "first_frame": 135,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 420,
+        "M1": 228,
+        "M2": 210
+      },
+      "visible_nodes": {
+        "M0": 199,
+        "M1": 90,
+        "M2": 121
+      }
+    },
+    {
+      "round": 17,
+      "first_frame": 140,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 448,
+        "M1": 256,
+        "M2": 228
+      },
+      "visible_nodes": {
+        "M0": 216,
+        "M1": 98,
+        "M2": 129
+      }
+    },
+    {
+      "round": 18,
+      "first_frame": 145,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 457,
+        "M1": 276,
+        "M2": 250
+      },
+      "visible_nodes": {
+        "M0": 221,
+        "M1": 107,
+        "M2": 137
+      }
+    },
+    {
+      "round": 19,
+      "first_frame": 150,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 293,
+        "M2": 268
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 114,
+        "M2": 145
+      }
+    },
+    {
+      "round": 20,
+      "first_frame": 155,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 304,
+        "M2": 281
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 120,
+        "M2": 152
+      }
+    },
+    {
+      "round": 21,
+      "first_frame": 160,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 316,
+        "M2": 303
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 126,
+        "M2": 160
+      }
+    },
+    {
+      "round": 22,
+      "first_frame": 165,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 336,
+        "M2": 321
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 134,
+        "M2": 168
+      }
+    },
+    {
+      "round": 23,
+      "first_frame": 170,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 350,
+        "M2": 332
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 141,
+        "M2": 177
+      }
+    },
+    {
+      "round": 24,
+      "first_frame": 175,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 361,
+        "M2": 360
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 149,
+        "M2": 188
+      }
+    },
+    {
+      "round": 25,
+      "first_frame": 180,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 373,
+        "M2": 377
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 158,
+        "M2": 199
+      }
+    },
+    {
+      "round": 26,
+      "first_frame": 185,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 390,
+        "M2": 397
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 167,
+        "M2": 209
+      }
+    },
+    {
+      "round": 27,
+      "first_frame": 190,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 392,
+        "M2": 417
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 172,
+        "M2": 217
+      }
+    },
+    {
+      "round": 28,
+      "first_frame": 195,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 397,
+        "M2": 439
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 177,
+        "M2": 226
+      }
+    },
+    {
+      "round": 29,
+      "first_frame": 200,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 415,
+        "M2": 449
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 185,
+        "M2": 231
+      }
+    },
+    {
+      "round": 30,
+      "first_frame": 205,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 432,
+        "M2": 456
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 191,
+        "M2": 235
+      }
+    },
+    {
+      "round": 31,
+      "first_frame": 210,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 439,
+        "M2": 461
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 196,
+        "M2": 237
+      }
+    },
+    {
+      "round": 32,
+      "first_frame": 215,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 446,
+        "M2": 461
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 200,
+        "M2": 237
+      }
+    },
+    {
+      "round": 33,
+      "first_frame": 220,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 448,
+        "M2": 461
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 204,
+        "M2": 237
+      }
+    },
+    {
+      "round": 34,
+      "first_frame": 225,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 451,
+        "M2": 461
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 206,
+        "M2": 237
+      }
+    },
+    {
+      "round": 35,
+      "first_frame": 230,
+      "frames": 5,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 451,
+        "M2": 461
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 207,
+        "M2": 237
+      }
+    },
+    {
+      "round": 36,
+      "first_frame": 235,
+      "frames": 90,
+      "decorative_leaves": {
+        "M0": 459,
+        "M1": 451,
+        "M2": 461
+      },
+      "visible_nodes": {
+        "M0": 223,
+        "M1": 207,
+        "M2": 237
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "pdf_pages": 11,
+  "editable_slides": 13,
+  "native_tables": 8,
+  "quantitative_table_cells_including_headers_checked": 88,
+  "speaker_note_pages_checked": 13,
+  "m2plus_table_checked_against_source_csv": true,
+  "pdf_sha256": "9a5a61855b62f3f8ad1d78a05e446ec587ffc8e9c963e4ad9852a52d471e6000",
+  "pptx_sha256": "6fe381708659b423945c88260e05a4cd5234165db62679fba9da58f63e400dbe",
+  "native_powerpoint_execution_tested": false
+}

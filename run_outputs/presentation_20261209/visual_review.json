@@ -1,0 +1,28 @@
+{
+  "reviewed_pdf_pages": 9,
+  "reviewed_final_pptx_slides": 11,
+  "findings": "No clipping, overlap, missing Chinese glyphs or table-value mismatch observed",
+  "native_powerpoint_execution_tested": false,
+  "renders": {
+    "tmp\\pdfs\\report-1.png": "787cc8455f5352af13aa151ba1f83ed96ae714d1ea62357cdc1101d3c6559bee",
+    "tmp\\pdfs\\report-2.png": "6db971ce75ca1987472a7de8afc24e19e64a713e76dc8b19f115c50f49b0b92b",
+    "tmp\\pdfs\\report-3.png": "243b7818328a4790142706e0983999149d92f7cd6390939135f2a79c9cd12d45",
+    "tmp\\pdfs\\report-4.png": "38ad94cc2f8d9731b679fb1ebbebc97bc7219fce9186978e25d1da75d2f58ae6",
+    "tmp\\pdfs\\report-5.png": "a5f405aa4a0a3414c2ce57f717aae66bae054cf16e9d72dc2ca860008e015901",
+    "tmp\\pdfs\\report-6.png": "3ace53a3edad62ac66ae6b587cbbb85652af9069d78158fb12073620fcb3ca14",
+    "tmp\\pdfs\\report-7.png": "2ef991e9541327fa634029eda1783d316fb65475ad2116b8528282e3f2890726",
+    "tmp\\pdfs\\report-8.png": "12eb7898e2e1da3c78dd8f108a6d36a76debd63075d365440a8cdf4d10556d1b",
+    "tmp\\pdfs\\report-9.png": "20a7e950aa265139dfd9b3ed1c03518160ecb3bae1706da39861ee4a4e96b271",
+    "deliverables\\build\\final_slides\\slide-01.png": "e9b01fe4778901d763351c413137eb2caefaa7a3f91ebe7b71a3eb5d86be7e2c",
+    "deliverables\\build\\final_slides\\slide-02.png": "7a53a542ecdfe952ca68d67b25affc6eeef38127fe8dbf220d294080ec0041d3",
+    "deliverables\\build\\final_slides\\slide-03.png": "42d81ef5de61ae598f63c589131c4f527eb92a337572263e31523025af79e236",
+    "deliverables\\build\\final_slides\\slide-04.png": "ba2c5496f4a52b2c4d748a3b9716467ab5478ce999584a7ee3a439bb753c480f",
+    "deliverables\\build\\final_slides\\slide-05.png": "38d3bd000a690f9a4c87d4f6af2ea4c2fe757a2de16aa134e7cb95d9ee713ab2",
+    "deliverables\\build\\final_slides\\slide-06.png": "b66bd8103cefd1781ff8494c0c6aae6991278b1069128c362b1bec9d1f7f7056",
+    "deliverables\\build\\final_slides\\slide-07.png": "c60d38c098bfb99b6cade128c95c5aa6c3567812cef4fa4837964e0dab4c7e4f",
+    "deliverables\\build\\final_slides\\slide-08.png": "63e1713209a5ad92f03bfec4b41dec85bcb635b49d1454b5e646abeb42a60bbb",
+    "deliverables\\build\\final_slides\\slide-09.png": "e60dea91bb3e86b97ac2d9fe1db0ca8abbd45a817922340da86d3064e2468bff",
+    "deliverables\\build\\final_slides\\slide-10.png": "d0ef83ef31b61c4c3d8acf97d92c73e2f8ba44cb8efa5b0f93a4ac4e9647309a",
+    "deliverables\\build\\final_slides\\slide-11.png": "d1524c91d753bd051493c530ee0d599f12a0b99204d59d2b40ff9e3dc628ead0"
+  }
+}

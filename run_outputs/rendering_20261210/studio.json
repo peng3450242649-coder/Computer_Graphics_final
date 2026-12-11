@@ -1,0 +1,505 @@
+{
+  "tag": "studio",
+  "scene": "narrow",
+  "seed": 42,
+  "resolution": [
+    1440,
+    900
+  ],
+  "ssaa": 2,
+  "leaf_density": 5,
+  "studio": true,
+  "positions": [
+    8.1,
+    8.3,
+    8.5,
+    8.8,
+    16.1,
+    16.3,
+    16.5,
+    16.8,
+    24.1,
+    24.3,
+    24.5,
+    24.8
+  ],
+  "summary": [
+    {
+      "focus": "All",
+      "samples": 24,
+      "update_ms": {
+        "median": 9.236600017175078,
+        "p95": 58.57935001840812,
+        "mean": 16.91761667461833
+      },
+      "tick_ms": {
+        "median": 17.16365001630038,
+        "p95": 22.300974963582117,
+        "mean": 16.145037494425196
+      },
+      "total_ms": {
+        "median": 27.62224999605678,
+        "p95": 74.57032999955115,
+        "mean": 33.062654169043526
+      }
+    },
+    {
+      "focus": "M2",
+      "samples": 24,
+      "update_ms": {
+        "median": 3.0574999982491136,
+        "p95": 16.962734988192096,
+        "mean": 5.485987504168103
+      },
+      "tick_ms": {
+        "median": 11.134699976537377,
+        "p95": 17.319020023569458,
+        "mean": 8.143808336171787
+      },
+      "total_ms": {
+        "median": 13.414800021564588,
+        "p95": 34.371605006163,
+        "mean": 13.62979584033989
+      }
+    }
+  ],
+  "records": [
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.1,
+      "update_ms": 20.78820002498105,
+      "tick_ms": 20.80459997523576,
+      "total_ms": 41.59280000021681,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.3,
+      "update_ms": 6.977900047786534,
+      "tick_ms": 19.822999951429665,
+      "total_ms": 26.8008999992162,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.5,
+      "update_ms": 4.89969999762252,
+      "tick_ms": 19.854400015901774,
+      "total_ms": 24.754100013524294,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.8,
+      "update_ms": 5.284099956043065,
+      "tick_ms": 28.95200002240017,
+      "total_ms": 34.236099978443235,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.1,
+      "update_ms": 65.26880001183599,
+      "tick_ms": 16.77289995132014,
+      "total_ms": 82.04169996315613,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.3,
+      "update_ms": 13.153500040061772,
+      "tick_ms": 22.469499963335693,
+      "total_ms": 35.623000003397465,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.5,
+      "update_ms": 6.154000002425164,
+      "tick_ms": 20.5275000189431,
+      "total_ms": 26.681500021368265,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.8,
+      "update_ms": 5.155500024557114,
+      "tick_ms": 17.148600018117577,
+      "total_ms": 22.30410004267469,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.1,
+      "update_ms": 47.7375999907963,
+      "tick_ms": 18.127200019080192,
+      "total_ms": 65.86480000987649,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.3,
+      "update_ms": 12.901100039016455,
+      "tick_ms": 20.65069996751845,
+      "total_ms": 33.551800006534904,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.5,
+      "update_ms": 6.959900027140975,
+      "tick_ms": 21.345999964978546,
+      "total_ms": 28.30589999211952,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.8,
+      "update_ms": 8.78149998607114,
+      "tick_ms": 9.114000014960766,
+      "total_ms": 17.895500001031905,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.1,
+      "update_ms": 22.045799996703863,
+      "tick_ms": 15.313600015360862,
+      "total_ms": 37.359400012064725,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.3,
+      "update_ms": 7.074799970723689,
+      "tick_ms": 18.041200004518032,
+      "total_ms": 25.11599997524172,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.5,
+      "update_ms": 3.070599981583655,
+      "tick_ms": 12.613099999725819,
+      "total_ms": 15.683699981309474,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.8,
+      "update_ms": 2.8862999752163887,
+      "tick_ms": 0.004700035788118839,
+      "total_ms": 2.8910000110045075,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.1,
+      "update_ms": 43.38980000466108,
+      "tick_ms": 12.078300002031028,
+      "total_ms": 55.46810000669211,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.3,
+      "update_ms": 12.537500006146729,
+      "tick_ms": 15.847600006964058,
+      "total_ms": 28.385100013110787,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.5,
+      "update_ms": 7.372200023382902,
+      "tick_ms": 12.107899994589388,
+      "total_ms": 19.48010001797229,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.8,
+      "update_ms": 9.759899985510856,
+      "tick_ms": 17.178700014483184,
+      "total_ms": 26.93859999999404,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.1,
+      "update_ms": 60.49260002328083,
+      "tick_ms": 15.613999974448234,
+      "total_ms": 76.10659999772906,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.3,
+      "update_ms": 16.116600017994642,
+      "tick_ms": 17.924799991305918,
+      "total_ms": 34.04140000930056,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.5,
+      "update_ms": 7.523200009018183,
+      "tick_ms": 8.413799980189651,
+      "total_ms": 15.936999989207834,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.8,
+      "update_ms": 9.691700048279017,
+      "tick_ms": 6.752799963578582,
+      "total_ms": 16.4445000118576,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.1,
+      "update_ms": 10.333700047340244,
+      "tick_ms": 13.893099967390299,
+      "total_ms": 24.226800014730543,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.3,
+      "update_ms": 3.2454999745823443,
+      "tick_ms": 14.642200025264174,
+      "total_ms": 17.887699999846518,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.5,
+      "update_ms": 1.2201000354252756,
+      "tick_ms": 0.004099973011761904,
+      "total_ms": 1.2242000084370375,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.8,
+      "update_ms": 0.8780000498518348,
+      "tick_ms": 10.457299998961389,
+      "total_ms": 11.335300048813224,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.1,
+      "update_ms": 13.776800013147295,
+      "tick_ms": 12.48690002830699,
+      "total_ms": 26.263700041454285,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.3,
+      "update_ms": 2.885200025048107,
+      "tick_ms": 0.002700020559132099,
+      "total_ms": 2.887900045607239,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.5,
+      "update_ms": 0.8533000363968313,
+      "tick_ms": 8.106999972369522,
+      "total_ms": 8.960300008766353,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.8,
+      "update_ms": 3.22979997145012,
+      "tick_ms": 0.014699995517730713,
+      "total_ms": 3.244499966967851,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.1,
+      "update_ms": 18.10960000148043,
+      "tick_ms": 13.62929999595508,
+      "total_ms": 31.73889999743551,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.3,
+      "update_ms": 3.545899991877377,
+      "tick_ms": 12.465900043025613,
+      "total_ms": 16.01180003490299,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.5,
+      "update_ms": 2.1720999502576888,
+      "tick_ms": 0.005200039595365524,
+      "total_ms": 2.1772999898530543,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.8,
+      "update_ms": 1.7436000052839518,
+      "tick_ms": 8.99940001545474,
+      "total_ms": 10.743000020738691,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.1,
+      "update_ms": 10.050200042314827,
+      "tick_ms": 11.812099954113364,
+      "total_ms": 21.86229999642819,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.3,
+      "update_ms": 5.245300009846687,
+      "tick_ms": 12.22620002226904,
+      "total_ms": 17.471500032115728,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.5,
+      "update_ms": 1.043700031004846,
+      "tick_ms": 0.004399975296109915,
+      "total_ms": 1.048100006300956,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.8,
+      "update_ms": 0.8893999620340765,
+      "tick_ms": 0.004200031980872154,
+      "total_ms": 0.8935999940149486,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.1,
+      "update_ms": 16.49770000949502,
+      "tick_ms": 19.454199995379895,
+      "total_ms": 35.951900004874915,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.3,
+      "update_ms": 3.3445999724790454,
+      "tick_ms": 12.96409999486059,
+      "total_ms": 16.308699967339635,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.5,
+      "update_ms": 2.598999999463558,
+      "tick_ms": 0.004499976057559252,
+      "total_ms": 2.6034999755211174,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.8,
+      "update_ms": 1.5941999736241996,
+      "tick_ms": 13.900100020691752,
+      "total_ms": 15.494299994315952,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.1,
+      "update_ms": 17.044799984432757,
+      "tick_ms": 17.7914000232704,
+      "total_ms": 34.836200007703155,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.3,
+      "update_ms": 7.908800034783781,
+      "tick_ms": 12.573299987707287,
+      "total_ms": 20.482100022491068,
+      "update_kind": "rebuild"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.5,
+      "update_ms": 1.7920999671332538,
+      "tick_ms": 0.004600035026669502,
+      "total_ms": 1.7967000021599233,
+      "update_kind": "positions"
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.8,
+      "update_ms": 1.660300011280924,
+      "tick_ms": 0.004499976057559252,
+      "total_ms": 1.6647999873384833,
+      "update_kind": "positions"
+    }
+  ],
+  "source_hashes": {
+    "run_outputs/final_20261209/runs.csv": "1b0f8ca50d5ddd73d3737d4265dd0ac88013ee714da60ab9acec6d836c02643c",
+    "run_outputs/final_20261209/skeletons/narrow_seed42.npz": "4a35db56d6537a8fc3115c5534d789e99b5c445db0df4b093bdbf2e6ad833eb3"
+  },
+  "note": "Wall time through frame_tick return, including synchronization; not guaranteed steady interactive FPS."
+}

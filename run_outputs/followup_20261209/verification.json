@@ -1,0 +1,12 @@
+{
+  "width_baseline_pairs": 30,
+  "exact_baseline_arrays": 1020,
+  "exact_decision_replay_pairs": 90,
+  "scalar_verified_decisions": 24542,
+  "decision_outcomes": {
+    "accepted": 3269,
+    "all_blocked": 21271,
+    "duplicate_rejected": 2
+  },
+  "decisions_in_formal_timing": false
+}

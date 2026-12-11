@@ -1,0 +1,17 @@
+{
+  "reviewed": true,
+  "video_decoded_frames": [
+    "stage1.png",
+    "stage2.png",
+    "stage3.png",
+    "stage4.png",
+    "stage5.png",
+    "stage6.png"
+  ],
+  "tour_stages": 6,
+  "small_window": true,
+  "free_view_after_decision": true,
+  "asymmetric_layout_plot": true,
+  "asymmetric_opengl_views": 3,
+  "notes": "Manual visual inspection of generated screenshot files in this session; not a native PowerPoint rehearsal."
+}

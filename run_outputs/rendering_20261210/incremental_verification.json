@@ -1,0 +1,50 @@
+{
+  "comparisons": [
+    {
+      "studio": false,
+      "position": 8.2,
+      "mean_pixel_error": 0.0,
+      "max_pixel_error": 0.0,
+      "vertices_reused": true
+    },
+    {
+      "studio": false,
+      "position": 8.5,
+      "mean_pixel_error": 0.0,
+      "max_pixel_error": 0.0,
+      "vertices_reused": true
+    },
+    {
+      "studio": false,
+      "position": 16.8,
+      "mean_pixel_error": 0.0,
+      "max_pixel_error": 0.0,
+      "vertices_reused": true
+    },
+    {
+      "studio": true,
+      "position": 8.2,
+      "mean_pixel_error": 0.0,
+      "max_pixel_error": 0.0,
+      "vertices_reused": true
+    },
+    {
+      "studio": true,
+      "position": 8.5,
+      "mean_pixel_error": 0.0,
+      "max_pixel_error": 0.0,
+      "vertices_reused": true
+    },
+    {
+      "studio": true,
+      "position": 16.8,
+      "mean_pixel_error": 0.0,
+      "max_pixel_error": 0.0,
+      "vertices_reused": true
+    }
+  ],
+  "topology_boundaries_rendered": true,
+  "no_leaves_density_focus_switches_passed": true,
+  "analysis_restored": true,
+  "small_window_rendered": true
+}

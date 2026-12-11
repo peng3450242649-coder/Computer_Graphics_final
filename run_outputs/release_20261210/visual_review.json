@@ -1,0 +1,42 @@
+{
+  "pdf_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "final_ppt_slides_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "reviewed_artifact_sha256": {
+    "output/pdf/Constrained_Tree_Final_Report_20261210.pdf": "9a5a61855b62f3f8ad1d78a05e446ec587ffc8e9c963e4ad9852a52d471e6000",
+    "deliverables/release_20261210/Constrained_Tree_Final.pptx": "6fe381708659b423945c88260e05a4cd5234165db62679fba9da58f63e400dbe"
+  },
+  "pdf_renderer": "Poppler",
+  "ppt_renderer": "Artifact Tool import of saved final PPTX",
+  "issues_fixed": [
+    "small window tree hidden behind controls",
+    "mixed text cells incorrectly right aligned"
+  ],
+  "remaining_clipping_or_overlap_findings": 0,
+  "native_powerpoint_execution_tested": false
+}

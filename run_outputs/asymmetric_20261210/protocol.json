@@ -1,0 +1,235 @@
+{
+  "growth_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+  ],
+  "attraction_points_per_seed": 600,
+  "evaluation_points_per_seed": 5000,
+  "coverage_distance": 0.3,
+  "coverage_includes_seed_segments": true,
+  "evaluation_seed_sequence_spawn_key": [
+    1
+  ],
+  "random_generator": "PCG64",
+  "crown_center": [
+    0.0,
+    0.0,
+    3.65
+  ],
+  "crown_radii": [
+    1.65,
+    1.3,
+    1.7
+  ],
+  "seed_nodes": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.22
+    ],
+    [
+      0.0,
+      0.0,
+      0.44
+    ],
+    [
+      0.0,
+      0.0,
+      0.66
+    ],
+    [
+      0.0,
+      0.0,
+      0.88
+    ],
+    [
+      0.0,
+      0.0,
+      1.1
+    ],
+    [
+      0.0,
+      0.0,
+      1.32
+    ],
+    [
+      0.0,
+      0.0,
+      1.54
+    ],
+    [
+      0.0,
+      0.0,
+      1.76
+    ]
+  ],
+  "seed_parents": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "scenes": {
+    "open": [],
+    "offset-walls": [
+      {
+        "lower": [
+          -0.45,
+          -1.5,
+          0.0
+        ],
+        "upper": [
+          -0.3,
+          0.65,
+          4.5
+        ]
+      },
+      {
+        "lower": [
+          0.55,
+          -0.65,
+          0.0
+        ],
+        "upper": [
+          0.7,
+          1.5,
+          4.5
+        ]
+      }
+    ],
+    "l-corner": [
+      {
+        "lower": [
+          0.42,
+          -1.0,
+          0.0
+        ],
+        "upper": [
+          0.57,
+          1.1,
+          4.2
+        ]
+      },
+      {
+        "lower": [
+          -0.95,
+          0.95,
+          0.0
+        ],
+        "upper": [
+          0.57,
+          1.1,
+          4.2
+        ]
+      }
+    ],
+    "partial-screen": [
+      {
+        "lower": [
+          -0.75,
+          0.35,
+          2.3
+        ],
+        "upper": [
+          0.9,
+          0.5,
+          4.2
+        ]
+      }
+    ]
+  },
+  "growth_parameters": {
+    "step_length": 0.22,
+    "influence_radius": 1.12,
+    "removal_distance": 0.38,
+    "max_iterations": 120
+  },
+  "redirection_angles_degrees": [
+    15,
+    30,
+    45,
+    60
+  ],
+  "redirection_azimuths_per_angle": 8,
+  "duplicate_endpoint_relative_tolerance": 1e-09,
+  "timed_repeats": 3,
+  "untimed_warmups_per_method": 1,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "trace_collected_in_untimed_warmup": true,
+  "source_sha256": {
+    "__init__.py": "e851bc0ac6b0a32c85730511d91695801fd10fa76ca6a7ba881c7d479d64fed1",
+    "__main__.py": "247cce73915f30acd571771440dd78e1d91f712ca35bbafc2ac8a100c1e3937d",
+    "analyze.py": "3b676b099673513fa547156b49e92e2e9a19957c72eadc26798a2509522eeb61",
+    "asymmetric_study.py": "babaaf22669296cc04a8164e58015d034de6e9f1a0664afa084c404c2938dccd",
+    "candidate_selection.py": "c871792bf7b3d68da703954a6adf93674a47bd41a78c8652d1f3473c6d5a30a7",
+    "collision.py": "3c315b113dff29f4dd08fc70112957445e07c04fb7f6444f56a90a126d0ee335",
+    "decision_viewer.py": "e333414cd2f534a274d49e362d620d9f4d0400ba568a2c633cc9575710d4abcc",
+    "decisions.py": "8426e862a33e36dfaddb343e946550a25b34735cbbccb8090f09a55ad6bee792",
+    "diagnose_widths.py": "a92778716c3788fee9f966097553b52c7afec906dd2344150db6ef6b58b1dcee",
+    "experiment.py": "984a53c9f640e60e58ce9676bb7c1116231e36ab9bfb787f16512dda99eb79f0",
+    "export_video.py": "edac6c84dc5250e7232b1b905239c0ede628c39cc4232f51d28725058c3502ee",
+    "foliage.py": "dbc84bcd40d06635809996d870e7847e6a8721bfa8fcd73633a6a8f902557acb",
+    "growth_animation.py": "9d836e603575a23da73de5d8bb3bee51203afe1084bdaae504afd9240d232157",
+    "m2plus_study.py": "dd9a26eaf68c874d1ce779e1a309032348a8f0c37d95a7d20339a55f3e742687",
+    "metrics.py": "7ccde69f79355c31159d21c65bfdd8074c949b58d0019971ec4816d5d0c480a9",
+    "paired_statistics.py": "877f24cdee29b994cdb31f482a209f6e99c4dc17aac6cea5185ce229e2fac4f4",
+    "plot_results.py": "193d3fdf5a18f50ecd2b3c16bc4b2349b3879d376cb72df3f91cc416e987e778",
+    "presentation_geometry.py": "1e4c49eb34498a262efab946a105bfa69b914188c0cf8d4f079cd32ed444c6c0",
+    "saved_results.py": "a06c54c8133f66ee2fc7d5455a8193fff787540375db606bd6fe142842e2db37",
+    "sca.py": "5ee288e200ea7b7fbcf8199e19dd62931004d2e2a0ca1d2a256b21ca5b6e0fba",
+    "scenes.py": "44d042e3048bff67f819e2e14c9d1c25293c89b9eda807d6f8a85e266ec2f15f",
+    "viewer.py": "eb904713f1bbf5d0684ac5b201f1be791fe2b25c358792600a3c3498ff30a572",
+    "width_study.py": "86c26e0683a56bfe4a81309256ac8839d8aff7be17fecebc90cf94f7ab8fa498"
+  },
+  "study": "predeclared asymmetric layouts, unchanged original M0/M1/M2",
+  "predeclared_sha256": "a12934d22c891a5e7b22b50539692a73646c30b9eeddf6d61f6240e0fb95accc",
+  "bootstrap_seed": 20261209,
+  "bootstrap_resamples": 20000,
+  "secondary_coverage_distances": [
+    0.2,
+    0.4
+  ],
+  "multiple_comparison_adjustment": null,
+  "illustration_seed": 200
+}

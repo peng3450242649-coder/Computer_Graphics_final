@@ -1,0 +1,32 @@
+         13481 function calls (13475 primitive calls) in 0.046 seconds
+
+   Ordered by: cumulative time
+   List reduced from 162 to 24 due to restriction <24>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       12    0.000    0.000    0.046    0.004 D:\计算机图形学\final_project\code\cg_tree\viewer.py:183(set_position)
+        6    0.002    0.000    0.040    0.007 D:\计算机图形学\final_project\code\cg_tree\viewer.py:224(rebuild)
+        3    0.001    0.000    0.023    0.008 D:\计算机图形学\final_project\code\cg_tree\growth_animation.py:23(__init__)
+        6    0.011    0.002    0.021    0.004 D:\计算机图形学\final_project\code\cg_tree\foliage.py:32(leaf_mesh)
+       12    0.002    0.000    0.006    0.000 D:\计算机图形学\final_project\code\cg_tree\presentation_geometry.py:17(branch_mesh)
+        6    0.000    0.000    0.005    0.001 D:\计算机图形学\final_project\code\cg_tree\viewer.py:198(update_animation_geometry)
+       42    0.000    0.000    0.005    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\polyscope\surface_mesh.py:586(register_surface_mesh)
+       42    0.004    0.000    0.004    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\polyscope\surface_mesh.py:53(__init__)
+      363    0.004    0.000    0.004    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\_core\_ufunc_config.py:472(inner)
+       12    0.003    0.000    0.004    0.000 D:\计算机图形学\final_project\code\cg_tree\growth_animation.py:41(at)
+       48    0.001    0.000    0.003    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\_core\numeric.py:1556(cross)
+       96    0.002    0.000    0.002    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      144    0.001    0.000    0.002    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\_core\numeric.py:1482(moveaxis)
+      294    0.001    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\_core\numeric.py:1420(normalize_axis_tuple)
+       12    0.001    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\polyscope\surface_mesh.py:346(add_color_quantity)
+       24    0.000    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\polyscope\curve_network.py:268(register_curve_network)
+        6    0.001    0.000    0.001    0.000 D:\计算机图形学\final_project\code\cg_tree\presentation_geometry.py:8(branch_radii)
+       24    0.001    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\polyscope\curve_network.py:47(__init__)
+       54    0.000    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\linalg\_linalg.py:2623(norm)
+        6    0.000    0.000    0.001    0.000 {method 'min' of 'numpy.ndarray' objects}
+        6    0.000    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\_core\_methods.py:45(_amin)
+        6    0.000    0.000    0.001    0.000 {method 'max' of 'numpy.ndarray' objects}
+        6    0.000    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\_core\_methods.py:41(_amax)
+       12    0.000    0.000    0.001    0.000 C:\Users\hongji\anaconda3\envs\cg_tree\Lib\site-packages\numpy\lib\_arraypad_impl.py:544(pad)
+
+

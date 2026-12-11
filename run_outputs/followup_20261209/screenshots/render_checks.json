@@ -1,0 +1,27 @@
+{
+  "screenshots": [
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed42_comparison_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed42_accepted_shown0_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed42_accepted_shown27_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed42_accepted_shown28_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed42_accepted_shown32_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed42_all_blocked_final_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\narrow_seed20_duplicate_rejected.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\corridor-0.60_seed12_width_comparison_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\corridor-0.84_seed42_width_comparison_2.png",
+    "..\\run_outputs\\followup_20261209\\screenshots\\corridor-1.20_seed42_width_comparison_2.png"
+  ],
+  "playback_reached_final": true,
+  "candidate_prefixes_checked": [
+    0,
+    27,
+    28,
+    32
+  ],
+  "width_layouts_rendered": 3,
+  "outcomes_rendered": [
+    "accepted",
+    "all_blocked",
+    "duplicate_rejected"
+  ]
+}

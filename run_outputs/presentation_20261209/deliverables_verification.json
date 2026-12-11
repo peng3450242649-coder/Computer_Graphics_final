@@ -1,0 +1,22 @@
+{
+  "pdf_pages": 9,
+  "editable_slides": 11,
+  "numeric_table_cells_checked": 72,
+  "speaker_note_pages_checked": 11,
+  "package_and_font_checks_passed": true,
+  "videos": [
+    {
+      "file": "corridor060_seed12.mp4",
+      "frames": 305,
+      "rounds": 32,
+      "source_hashes_passed": true
+    },
+    {
+      "file": "narrow_seed42.mp4",
+      "frames": 325,
+      "rounds": 36,
+      "source_hashes_passed": true
+    }
+  ],
+  "native_powerpoint_execution_tested": false
+}

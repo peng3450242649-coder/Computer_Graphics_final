@@ -1,0 +1,456 @@
+{
+  "tag": "optimized",
+  "scene": "narrow",
+  "seed": 42,
+  "resolution": [
+    1440,
+    900
+  ],
+  "ssaa": 2,
+  "leaf_density": 5,
+  "positions": [
+    8.1,
+    8.3,
+    8.5,
+    8.8,
+    16.1,
+    16.3,
+    16.5,
+    16.8,
+    24.1,
+    24.3,
+    24.5,
+    24.8
+  ],
+  "summary": [
+    {
+      "focus": "All",
+      "samples": 24,
+      "update_ms": {
+        "median": 10.415650001959875,
+        "p95": 63.91076499421612,
+        "mean": 20.61843333891981
+      },
+      "tick_ms": {
+        "median": 18.436499987728894,
+        "p95": 27.35021502303425,
+        "mean": 18.51846249337541
+      },
+      "total_ms": {
+        "median": 28.3703499881085,
+        "p95": 86.37852000538258,
+        "mean": 39.13689583229522
+      }
+    },
+    {
+      "focus": "M2",
+      "samples": 24,
+      "update_ms": {
+        "median": 4.857200023252517,
+        "p95": 25.085030012996853,
+        "mean": 7.593845827310967
+      },
+      "tick_ms": {
+        "median": 7.063800032483414,
+        "p95": 14.663514983840283,
+        "mean": 5.837187508101731
+      },
+      "total_ms": {
+        "median": 9.356349997688085,
+        "p95": 37.02289500215555,
+        "mean": 13.431033335412698
+      }
+    }
+  ],
+  "records": [
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.1,
+      "update_ms": 27.28049998404458,
+      "tick_ms": 21.824499999638647,
+      "total_ms": 49.10499998368323
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.3,
+      "update_ms": 10.067700000945479,
+      "tick_ms": 18.06650002254173,
+      "total_ms": 28.13420002348721
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.5,
+      "update_ms": 5.828000023029745,
+      "tick_ms": 18.910499988123775,
+      "total_ms": 24.73850001115352
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 8.8,
+      "update_ms": 6.24950003111735,
+      "tick_ms": 13.65879998775199,
+      "total_ms": 19.90830001886934
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.1,
+      "update_ms": 50.91729998821393,
+      "tick_ms": 20.116499974392354,
+      "total_ms": 71.03379996260628
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.3,
+      "update_ms": 16.617100045550615,
+      "tick_ms": 26.326899998821318,
+      "total_ms": 42.94400004437193
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.5,
+      "update_ms": 8.383199980016798,
+      "tick_ms": 15.03670000238344,
+      "total_ms": 23.41989998240024
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 16.8,
+      "update_ms": 9.183799964375794,
+      "tick_ms": 19.422699988353997,
+      "total_ms": 28.60649995272979
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.1,
+      "update_ms": 75.73619997128844,
+      "tick_ms": 18.494300020392984,
+      "total_ms": 94.23049999168143
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.3,
+      "update_ms": 20.622099982574582,
+      "tick_ms": 19.290099968202412,
+      "total_ms": 39.912199950776994
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.5,
+      "update_ms": 9.696000022813678,
+      "tick_ms": 15.654199989512563,
+      "total_ms": 25.35020001232624
+    },
+    {
+      "focus": "All",
+      "repeat": 0,
+      "position": 24.8,
+      "update_ms": 10.763600002974272,
+      "tick_ms": 15.396400005556643,
+      "total_ms": 26.160000008530915
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.1,
+      "update_ms": 26.26880002208054,
+      "tick_ms": 20.713399979285896,
+      "total_ms": 46.98220000136644
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.3,
+      "update_ms": 9.163400041870773,
+      "tick_ms": 18.378699955064803,
+      "total_ms": 27.542099996935576
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.5,
+      "update_ms": 4.205900011584163,
+      "tick_ms": 14.720799983479083,
+      "total_ms": 18.926699995063245
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 8.8,
+      "update_ms": 5.119199980981648,
+      "tick_ms": 10.556799999903888,
+      "total_ms": 15.675999980885535
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.1,
+      "update_ms": 52.94330004835501,
+      "tick_ms": 25.27759998338297,
+      "total_ms": 78.22090003173798
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.3,
+      "update_ms": 18.060099973808974,
+      "tick_ms": 27.530800027307123,
+      "total_ms": 45.5909000011161
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.5,
+      "update_ms": 6.162500008940697,
+      "tick_ms": 11.78469997830689,
+      "total_ms": 17.947199987247586
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 16.8,
+      "update_ms": 6.748099985998124,
+      "tick_ms": 12.158399971667677,
+      "total_ms": 18.9064999576658
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.1,
+      "update_ms": 65.84619998466223,
+      "tick_ms": 21.971900016069412,
+      "total_ms": 87.81810000073165
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.3,
+      "update_ms": 19.269000040367246,
+      "tick_ms": 28.330300003290176,
+      "total_ms": 47.59930004365742
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.5,
+      "update_ms": 8.895100036170334,
+      "tick_ms": 13.274099968839437,
+      "total_ms": 22.16920000500977
+    },
+    {
+      "focus": "All",
+      "repeat": 1,
+      "position": 24.8,
+      "update_ms": 20.815800002310425,
+      "tick_ms": 17.547500028740615,
+      "total_ms": 38.36330003105104
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.1,
+      "update_ms": 10.816399997565895,
+      "tick_ms": 7.383100048173219,
+      "total_ms": 18.199500045739114
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.3,
+      "update_ms": 4.683800041675568,
+      "tick_ms": 0.0024999608285725117,
+      "total_ms": 4.68630000250414
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.5,
+      "update_ms": 0.7379999733529985,
+      "tick_ms": 0.003800028935074806,
+      "total_ms": 0.7418000022880733
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 8.8,
+      "update_ms": 0.6184999947436154,
+      "tick_ms": 0.001700012944638729,
+      "total_ms": 0.6202000076882541
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.1,
+      "update_ms": 16.87970000784844,
+      "tick_ms": 14.949099975638092,
+      "total_ms": 31.828799983486533
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.3,
+      "update_ms": 6.615999969653785,
+      "tick_ms": 10.362200031522661,
+      "total_ms": 16.978200001176447
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.5,
+      "update_ms": 3.8462000084109604,
+      "tick_ms": 0.0171000137925148,
+      "total_ms": 3.8633000222034752
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 16.8,
+      "update_ms": 2.545099996495992,
+      "tick_ms": 7.236400037072599,
+      "total_ms": 9.78150003356859
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.1,
+      "update_ms": 32.889199967030436,
+      "tick_ms": 9.59790003253147,
+      "total_ms": 42.487099999561906
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.3,
+      "update_ms": 5.544000014197081,
+      "tick_ms": 0.002900022082030773,
+      "total_ms": 5.546900036279112
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.5,
+      "update_ms": 1.4272000407800078,
+      "tick_ms": 9.93709999602288,
+      "total_ms": 11.364300036802888
+    },
+    {
+      "focus": "M2",
+      "repeat": 0,
+      "position": 24.8,
+      "update_ms": 3.083899966441095,
+      "tick_ms": 0.012000033166259527,
+      "total_ms": 3.0958999996073544
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.1,
+      "update_ms": 9.650500025600195,
+      "tick_ms": 10.645799979101866,
+      "total_ms": 20.29630000470206
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.3,
+      "update_ms": 5.030600004829466,
+      "tick_ms": 0.0023999600671231747,
+      "total_ms": 5.0329999648965895
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.5,
+      "update_ms": 0.9289999725297093,
+      "tick_ms": 8.00219998927787,
+      "total_ms": 8.931199961807579
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 8.8,
+      "update_ms": 1.6299000126309693,
+      "tick_ms": 0.00589998671784997,
+      "total_ms": 1.6357999993488193
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.1,
+      "update_ms": 18.723799963481724,
+      "tick_ms": 13.045200030319393,
+      "total_ms": 31.768999993801117
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.3,
+      "update_ms": 7.886899984441698,
+      "tick_ms": 15.389600011985749,
+      "total_ms": 23.276499996427447
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.5,
+      "update_ms": 5.581899953540415,
+      "tick_ms": 6.891200027894229,
+      "total_ms": 12.473099981434643
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 16.8,
+      "update_ms": 2.470899955369532,
+      "tick_ms": 0.007099995855242014,
+      "total_ms": 2.477999951224774
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.1,
+      "update_ms": 26.207600021734834,
+      "tick_ms": 11.731899983715266,
+      "total_ms": 37.9395000054501
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.3,
+      "update_ms": 7.777200022246689,
+      "tick_ms": 9.494700003415346,
+      "total_ms": 17.271900025662035
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.5,
+      "update_ms": 4.428099957294762,
+      "tick_ms": 0.010400020983070135,
+      "total_ms": 4.438499978277832
+    },
+    {
+      "focus": "M2",
+      "repeat": 1,
+      "position": 24.8,
+      "update_ms": 2.247900003567338,
+      "tick_ms": 5.360300012398511,
+      "total_ms": 7.608200015965849
+    }
+  ],
+  "source_hashes": {
+    "run_outputs/final_20261209/runs.csv": "1b0f8ca50d5ddd73d3737d4265dd0ac88013ee714da60ab9acec6d836c02643c",
+    "run_outputs/final_20261209/skeletons/narrow_seed42.npz": "4a35db56d6537a8fc3115c5534d789e99b5c445db0df4b093bdbf2e6ad833eb3"
+  },
+  "note": "Wall time through frame_tick return, including synchronization; not guaranteed steady interactive FPS."
+}

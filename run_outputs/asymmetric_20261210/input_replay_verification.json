@@ -1,0 +1,9 @@
+{
+  "exact_replayed_runs": 360,
+  "verified_input_sets": 120,
+  "open_exact_three_method_pairs": 30,
+  "seed_trunks_collision_free": true,
+  "evaluation_points_outside_obstacles": true,
+  "input_sampling_matches_protocol": true,
+  "protocol_and_source_snapshot_hashes_verified": true
+}

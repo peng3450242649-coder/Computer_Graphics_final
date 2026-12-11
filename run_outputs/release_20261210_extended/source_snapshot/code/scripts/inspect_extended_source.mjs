@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const {FileBlob,PresentationFile}=await import(pathToFileURL(path.join(process.env.RUNTIME_NODE_MODULES,'@oai/artifact-tool/dist/artifact_tool.mjs')).href);
+const p=await PresentationFile.importPptx(await FileBlob.load(path.join(root,'deliverables/release_20261210/Constrained_Tree_Final.pptx')));
+const out=path.join(root,'run_outputs/release_20261210_extended');
+await fs.mkdir(out,{recursive:true});
+const data=await p.inspect({select:'$.slides[*]',include:['id','index','layout','elements.id','elements.name','elements.kind','elements.text','notes.text']});
+await fs.writeFile(path.join(out,'source_inspection.json'),JSON.stringify(data.records,null,2));
+console.log(JSON.stringify(data.records.filter((_,i)=>[0,10,11,12].includes(i))));
+const montage=await p.export({format:'png',montage:true,scale:.35});
+await fs.writeFile(path.join(out,'source_montage.png'),new Uint8Array(await montage.arrayBuffer()));
