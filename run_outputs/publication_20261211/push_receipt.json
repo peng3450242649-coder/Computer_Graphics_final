@@ -1,0 +1,13 @@
+{
+  "status": "published",
+  "verified_date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "remote": "https://github.com/peng3450242649-coder/Computer_Graphics_final.git",
+  "branch": "main",
+  "release_content_commit": "d308275a5db551f7ac8bc57a4b13c2032525617b",
+  "remote_head_verified_for_content": true,
+  "push_mode": "normal fast-forward; no force",
+  "publication_worktree": "tmp/github_publish",
+  "development_checkout": "code",
+  "note": "The original development checkout is retained unchanged. The publication worktree contains the project-root repository layout. This receipt records the verified content commit; a following commit publishes this receipt."
+}
