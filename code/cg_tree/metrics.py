@@ -3,7 +3,7 @@
 import numpy as np
 from numpy.typing import NDArray
 
-from .collision import AABB, intersects_obstacles
+from .collision import AABB, intersects_obstacles, segments_intersect_aabb
 from .sca import Indices, Points
 from .scenes import Scene, sample_crown
 
@@ -32,12 +32,24 @@ def intersecting_edges(nodes: Points, edges: Indices, boxes: tuple[AABB, ...]) -
 
 
 def covered_point_mask(points: Points, nodes: Points, edges: Indices, distance: float) -> NDArray[np.bool_]:
-    """Classify each point using the same finite-segment distance as evaluation."""
+    """Original proposal metric, independent of occlusion."""
+    return coverage_masks(points, nodes, edges, distance, ())[0]
+
+
+def coverage_masks(
+    points: Points, nodes: Points, edges: Indices, distance: float, boxes: tuple[AABB, ...]
+) -> tuple[NDArray[np.bool_], NDArray[np.bool_]]:
+    """Return original and unobstructed closest-point coverage, in input order.
+
+    Any qualifying edge may contribute. Each edge uses its own clamped projection,
+    not a search for other visible points on that edge. Wall contact blocks sight.
+    """
     if distance < 0 or not np.isfinite(distance):
         raise ValueError("Coverage distance must be finite and nonnegative.")
     covered = np.zeros(len(points), dtype=bool)
+    visible = np.zeros_like(covered)
     if not len(edges):
-        return covered
+        return covered, visible
     starts = nodes[edges[:, 0]]
     directions = nodes[edges[:, 1]] - starts
     lengths_squared = np.einsum("ij,ij->i", directions, directions)
@@ -50,8 +62,19 @@ def covered_point_mask(points: Points, nodes: Points, edges: Indices, distance: 
         np.clip(fraction, 0.0, 1.0, out=fraction)
         offsets -= fraction[:, :, None] * directions[None, :, :]
         d_squared = np.einsum("ijk,ijk->ij", offsets, offsets)
-        covered[start:start + 128] = np.any(d_squared <= limit_squared, axis=1)
-    return covered
+        near = d_squared <= limit_squared
+        covered[start:start + 128] = np.any(near, axis=1)
+        if boxes:
+            i, j = np.nonzero(near)
+            if not len(i):
+                continue
+            feet = starts[j] + fraction[i, j, None] * directions[j]
+            samples = points[start + i]
+            blocked = np.zeros(len(i), dtype=bool)
+            for box in boxes:
+                blocked |= segments_intersect_aabb(samples, feet, box)
+            visible[start + i[~blocked]] = True
+    return covered, visible if boxes else covered.copy()
 
 
 def covered_point_count(points: Points, nodes: Points, edges: Indices, distance: float) -> int:

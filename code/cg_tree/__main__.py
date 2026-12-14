@@ -10,6 +10,7 @@ import numpy as np
 
 from .collision import REDIRECTION_ANGLES_DEGREES, REDIRECTION_AZIMUTHS
 from .metrics import intersecting_edges
+from .output_paths import new_output
 from .sca import METHODS, GrowthParameters, grow
 from .scenes import DEFAULT_POINT_COUNT, DEFAULT_SEED, SCENE_OBSTACLES, make_scene
 
@@ -25,7 +26,7 @@ def main() -> None:
     parser.add_argument("--influence-radius", type=float, default=defaults.influence_radius)
     parser.add_argument("--removal-distance", type=float, default=defaults.removal_distance)
     parser.add_argument("--max-iterations", type=int, default=defaults.max_iterations)
-    parser.add_argument("--output", type=Path, default=Path("runs"))
+    parser.add_argument("--output", type=Path, help="new/empty directory (default: runs/tree_<timestamp>)")
     args = parser.parse_args()
 
     try:
@@ -59,6 +60,7 @@ def main() -> None:
         "redirection_azimuths_per_angle": REDIRECTION_AZIMUTHS,
         "python": platform.python_version(),
         "numpy": np.__version__,
+        "m2_search_cache": True,
         "methods": {},
     }
     for method in methods:
@@ -90,7 +92,7 @@ def main() -> None:
             "duplicate_proposals": result.duplicate_proposals,
         }
 
-    args.output.mkdir(parents=True, exist_ok=True)
+    args.output = new_output(parser, args.output, "tree")
     stem = args.output / f"{scene.name}_seed{args.seed}_{args.method}"
     np.savez_compressed(stem.with_suffix(".npz"), **arrays)
     stem.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

@@ -10,6 +10,7 @@ from matplotlib.lines import Line2D
 from mpl_toolkits.mplot3d.art3d import Line3DCollection
 from .experiment import write_csv
 from .metrics import covered_point_mask
+from .output_paths import require_unused
 from .plot_results import read_csv, BACKGROUND, INK, MUTED
 from .saved_results import ResultSet, remaining_at_round
 from .viewer import BOX_EDGES, GAIN_COLOR, LOSS_COLOR, METHOD_COLORS, crown_wireframe
@@ -223,6 +224,7 @@ def main():
     parser.add_argument('--results',type=Path,default=Path('results'))
     parser.add_argument('--sensitivity',action='store_true')
     args=parser.parse_args()
+    require_unused(parser, args.results / 'analysis')
     analyze(ResultSet(args.results),args.sensitivity)
 
 

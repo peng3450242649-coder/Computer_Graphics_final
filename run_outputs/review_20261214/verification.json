@@ -1,0 +1,11 @@
+{
+  "verified_runs": 270,
+  "verified_pairs": 90,
+  "collision_and_coverage_metrics_recomputed": true,
+  "open_scene_pairs_checked": 30,
+  "trace_remaining_points_consistent": true,
+  "reference_pairs": 90,
+  "exact_arrays": 3013,
+  "close_arrays": 47,
+  "max_coordinate_difference": 8.881784197001252e-16
+}

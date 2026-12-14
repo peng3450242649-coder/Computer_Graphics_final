@@ -9,10 +9,12 @@ from pathlib import Path
 import numpy as np
 
 from .collision import AABB, intersects_obstacles
+from .output_paths import new_output
 from .sca import GrowthParameters, GrowthTrace, grow
 
 
-def capture_decisions(directory, scene, seed):
+def capture_decisions(directory, scene, seed, *, for_display=False):
+    """Keep audit/export replay exact. Allow only round-off in displayed coordinates."""
     directory = Path(directory)
     protocol = json.loads((directory / 'protocol.json').read_text(encoding='utf-8'))
     with np.load(directory / 'skeletons' / f'{scene}_seed{seed}.npz') as data:
@@ -22,7 +24,14 @@ def capture_decisions(directory, scene, seed):
                       GrowthParameters(**protocol['growth_parameters']), method='M2',
                       obstacles=obstacles, trace=trace)
         for field in ('nodes', 'parents', 'batches', 'remaining_point_indices'):
-            if not np.array_equal(getattr(result, field), data[f'M2_{field}']):
+            actual, saved = getattr(result, field), data[f'M2_{field}']
+            if for_display and field == 'nodes':
+                # Absolute tolerance in scene units, far below the endpoint filter.
+                matches = (actual.shape == saved.shape and np.isfinite(actual).all()
+                           and np.allclose(actual, saved, rtol=0, atol=1e-12))
+            else:
+                matches = np.array_equal(actual, saved)
+            if not matches:
                 raise ValueError(f'Decision replay differs from saved M2 {field}; use matching source and inputs.')
     return result, trace.decisions, obstacles
 
@@ -62,7 +71,7 @@ def main():
     for event in events:
         records.append({key: value.tolist() if isinstance(value, np.ndarray) else value
                         for key, value in asdict(event).items()})
-    args.output.mkdir(parents=True, exist_ok=True)
+    args.output = new_output(parser, args.output, 'decisions')
     stem = f'{args.scene}_seed{args.seed}'
     (args.output / f'{stem}_events.json').write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8')
     summary = dict(scene=args.scene, seed=args.seed, events=len(events),

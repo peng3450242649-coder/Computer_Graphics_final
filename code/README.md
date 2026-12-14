@@ -4,13 +4,20 @@
 
 ## 当前版本
 
+2026-12-14 更新了演示入口、实验目录保护、遮挡敏感性分析和 M2 缓存。[数值结果、截图与复现命令](../run_outputs/review_20261214/README.md)包含 39 项测试和完整主实验复跑记录。
+
+- 单场景和主实验省略 `--output` 后写入当前目录下带时间戳的 `runs/` 子目录。终端会打印实际路径。指定目录只接受新目录或空目录，已有分析、图表和统计文件受保护。复跑示例命令时请更换目录并同步更新 `--results`。
+- 在 code 目录运行 `python -m cg_tree.occlusion --results ../run_outputs/final_20261209`，输出每个种子的原始与无遮挡覆盖、配对区间和报告。输入需同时包含 M0/M1/M2。
+- M2 的单次生长缓存默认启用。Python 调用可传 `grow(..., cache_m2=False)` 关闭。运行 `python -m cg_tree.benchmark_cache` 核对结果和计时。
+
+
 最新 S（2026-12-11 完成）：[13 页报告、16 页 PPT、讲稿与一分钟视频](../deliverables/release_20261210_extended/README.md) 已整合新布局结果；建议讲解 9 分钟加 60 秒演示。完整源数据与历史材料保留。
 
 Q–R：完成 [不对称布局 360 组实验](../run_outputs/asymmetric_20261210/REPORT.md)，新增 [60 秒自动演示](../deliverables/tour_20261210/README.md)。双击根目录 `start_guided_demo.cmd` 自动播放，`start_asymmetric_viewer.cmd` 查看新布局。三个新布局主覆盖差区间均包含零，M1/M2 的 240 组新增中心线均零相交。原算法和历史材料保持不变。
 
 最新 O–P：枝条/叶片批量构网、同轮增量更新、可切换的 Studio 柔影模式。`--studio` 显示叶面材质、底座柔影和墙体轮廓；普通模式保留半透明墙。性能与验证见 [本轮记录](../deliverables/rendering_20261210/README.md)。
 
-2026-12-10 整合版新增平滑生长、三种相机预设、单树旋转和 H 键隐藏面板。双击工作区 `start_clean_demo.cmd` 查看纯净单树，按空格播放；原入口继续有效。[新版报告、PPT、讲稿与视频](../deliverables/release_20261210/README.md) 已整合 M2+ 和叶片。当前 32 项测试通过，实验算法和存档指标保持不变。
+2026-12-10 整合版新增平滑生长、三种相机预设、单树旋转和 H 键隐藏面板。双击工作区 `start_clean_demo.cmd` 查看纯净单树，按空格播放；原入口继续有效。[新版报告、PPT、讲稿与视频](../deliverables/release_20261210/README.md) 已整合 M2+ 和叶片。当时 32 项测试通过，实验算法和存档指标保持不变。
 
 - 2026-12-10：庭院展示新增程序化叶片、自然木色、种植底座与单树视角；支持三档叶片密度和逐轮回放。双击根目录 `start_foliage_viewer.cmd` 查看单树，`start_presentation_viewer.cmd` 查看三方法对照。见 [叶片展示说明与图片](../deliverables/FOLIAGE_SHOWCASE.md)。
 - 2026-12-10：独立研究变体 M2+ 已完成；240 组新种子实验尚未证明稳定覆盖收益，默认三方法保持不变。见 [补充报告](../deliverables/M2PLUS_SUPPLEMENT.md)。
@@ -58,7 +65,7 @@ python -m cg_tree.viewer --results runs_final --scene narrow --seed 42
 
 省略 `--seeds` 会使用原始 10 个种子。快速检查可用 `--seeds 42 1 5 2 4`。查看器需要完整实验目录中的 `runs.csv`、`protocol.json` 和 `skeletons/`，不能直接读取单场景命令的输出目录。
 
-本机 Conda 的解释器是 `C:\Users\hongji\anaconda3\envs\cg_tree\python.exe`。普通 PowerShell 未初始化 Conda 时，可以用 `& '上述解释器路径' -m ...` 直接运行；不需要重新配置环境。
+Windows 入口支持环境变量 `CG_TREE_PYTHON` 指定解释器，随后依次尝试 code/.venv、已激活的 Conda 环境、名为 cg_tree 的 Conda 环境和系统 Python。
 
 ## 查看器操作
 
@@ -77,9 +84,10 @@ python -m cg_tree.viewer --results runs_final --scene narrow --seed 42
 | Remaining points | 显示当前轮次尚未退休的吸引点 |
 | Redirected branches | 金色标记成功接受的改向枝段；橙色仍用于碰撞 |
 | Coverage difference | 跳到最终帧，显示 M2 独有覆盖点（青绿）与 M1 独有覆盖点（粉色） |
+| Check wall occlusion | 启用 Coverage difference 后可见，切换无遮挡覆盖差和 M1/M2 覆盖率，原始统计表保持不变 |
 | Reset view | 恢复共同正交视角 |
 | Export PNG / Include labels | 导出当前视角，可选择包含控制栏和指标 |
-| Inspect M2 decision | 从存档输入精确重放 M2，进入单次碰撞与候选选择视图 |
+| Inspect M2 decision | 从存档输入重放 M2，进入单次碰撞与候选选择视图 |
 
 界面明确区分当前轮次的枝段数与 **FINAL METRICS**。覆盖率、生成时间和最终相交数来自完整实验，不会冒充当前回放帧的指标。
 

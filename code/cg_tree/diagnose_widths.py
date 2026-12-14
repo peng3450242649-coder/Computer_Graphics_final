@@ -11,6 +11,7 @@ from .analyze import coverage_figure, trace_figure
 from .collision import AABB, intersects_obstacles
 from .experiment import write_csv
 from .metrics import covered_point_mask
+from .output_paths import require_unused
 from .saved_results import ResultSet
 
 
@@ -87,6 +88,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results', type=Path, required=True)
     args = parser.parse_args()
+    require_unused(parser, args.results / 'diagnostics')
     diagnose(ResultSet(args.results))
 
 

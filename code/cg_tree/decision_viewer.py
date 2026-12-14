@@ -20,7 +20,9 @@ class DecisionInspector:
     def __init__(self, owner):
         self.owner = owner
         self.ps, self.gui = owner.ps, owner.gui
-        self.result, self.events, self.obstacles = capture_decisions(owner.results.directory, owner.scene, owner.seed)
+        self.result, self.events, self.obstacles = capture_decisions(
+            owner.results.directory, owner.scene, owner.seed, for_display=True
+        )
         self.index, self.filter_index, self.shown = 0, 0, 32
         self.original_visible = True
         self.status = ''
@@ -107,7 +109,7 @@ class DecisionInspector:
         gui.SetNextWindowPos((width/2, 12), gui.ImGuiCond_.ImGuiCond_Always, (.5, 0))
         gui.SetNextWindowSize((min(width-24, 1120), 0), gui.ImGuiCond_.ImGuiCond_Always)
         gui.Begin('M2 decision', flags=flags.ImGuiWindowFlags_NoDecoration | flags.ImGuiWindowFlags_AlwaysAutoResize)
-        gui.TextUnformatted(f'M2 DECISION LAB | {self.owner.scene} / seed {self.owner.seed} | exact saved-skeleton replay')
+        gui.TextUnformatted(f'M2 DECISION LAB | {self.owner.scene} / seed {self.owner.seed} | replay checked against saved skeleton')
         back = gui.Button('Back to comparison')
         gui.SameLine()
         if gui.Button('Reset local view'):

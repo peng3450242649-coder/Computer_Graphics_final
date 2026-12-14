@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Line3DCollection, Poly3DCollection
 import numpy as np
 
+from .output_paths import require_unused
 from .sca import METHODS
 
 SCENES = ("open", "one-wall", "narrow")
@@ -120,6 +121,7 @@ def main() -> None:
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    require_unused(parser, args.results / 'paired_comparison.png', args.results / f'skeletons_seed{args.seed}.png')
     paired_figure(args.results)
     skeleton_figure(args.results, args.seed)
 

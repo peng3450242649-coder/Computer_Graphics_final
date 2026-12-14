@@ -35,7 +35,7 @@ class DemoTour:
         self.viewer = ComparisonViewer(ps,gui,main_results,'narrow',42)
         self.viewer.panel_visible = False
         self.viewer.initialize()
-        # Replay once before starting the clock; capture_decisions checks exact saved geometry.
+        # Replay once before starting the clock; check topology exactly and coordinates to display tolerance.
         self.inspector = DecisionInspector(self.viewer)
         self.accepted = next(i for i,e in enumerate(self.inspector.events) if e.outcome=='accepted')
         self.blocked = next(i for i,e in enumerate(self.inspector.events) if e.outcome=='all_blocked')

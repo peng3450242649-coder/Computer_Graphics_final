@@ -1,0 +1,14 @@
+{
+  "source": "final_20261209",
+  "coverage_distance": 0.3,
+  "metric": "any edge with unobstructed clamped projection within radius",
+  "contact_blocks": true,
+  "bootstrap_seed": 20261209,
+  "resamples": 20000,
+  "numpy": "2.4.4",
+  "original_counts_checked": 270,
+  "input_sha256": {
+    "protocol.json": "a6322077052d0b743883d8e6857274d22c87c02dea634fd4573649212f030c2d",
+    "runs.csv": "1b0f8ca50d5ddd73d3737d4265dd0ac88013ee714da60ab9acec6d836c02643c"
+  }
+}

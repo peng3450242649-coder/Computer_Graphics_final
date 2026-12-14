@@ -57,17 +57,18 @@ def intersects_obstacles(start: Vector, end: Vector, obstacles: tuple[AABB, ...]
 
 
 def segments_intersect_aabb(start: Vector, ends: NDArray[np.float64], box: AABB) -> NDArray[np.bool_]:
-    """Closed slab test for candidates sharing one start, including parallel rays."""
+    """Closed slab test with a common start (3,) or paired starts (N, 3)."""
     enter = np.zeros(len(ends))
     exit_ = np.ones(len(ends))
     hits = np.ones(len(ends), dtype=bool)
     for axis, (lower, upper) in enumerate(zip(box.lower, box.upper)):
-        delta = ends[:, axis] - start[axis]
+        origin = start[..., axis]
+        delta = ends[:, axis] - origin
         parallel = delta == 0.0
-        hits &= ~(parallel & ((start[axis] < lower) | (start[axis] > upper)))
+        hits &= ~(parallel & ((origin < lower) | (origin > upper)))
         divisor = np.where(parallel, 1.0, delta)
-        first = (lower - start[axis]) / divisor
-        second = (upper - start[axis]) / divisor
+        first = (lower - origin) / divisor
+        second = (upper - origin) / divisor
         enter = np.maximum(enter, np.where(parallel, -np.inf, np.minimum(first, second)))
         exit_ = np.minimum(exit_, np.where(parallel, np.inf, np.maximum(first, second)))
     return hits & (enter <= exit_)

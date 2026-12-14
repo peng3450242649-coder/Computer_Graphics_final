@@ -9,6 +9,7 @@ import sys
 
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cg_tree.output_paths import save_verification
 from cg_tree.collision import AABB, intersects_obstacles
 from cg_tree.metrics import covered_point_count, intersecting_edges
 from cg_tree.plot_results import read_csv
@@ -129,7 +130,7 @@ def main():
         feasible_choices_different_from_first=changed,max_scalar_score_excess=max_error,
         parent_assignment_reconstructed=True,scalar_collision_checked=True,source_snapshot_hashes_passed=True,
         evaluation_points_not_passed_to_generator=True)
-    (args.results/'verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    save_verification(args.results/'verification.json', report)
     print(json.dumps(report,indent=2))
 
 

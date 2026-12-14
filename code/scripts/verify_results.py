@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from cg_tree.output_paths import save_verification
 from cg_tree.metrics import covered_point_count, intersecting_edges
 from cg_tree.collision import AABB
 from cg_tree.saved_results import ResultSet
@@ -67,7 +68,7 @@ def main():
     report={'verified_runs':checked,'verified_pairs':len(results.saved),'collision_and_coverage_metrics_recomputed':True,
             'open_scene_pairs_checked':sum(scene=='open' for scene,seed in results.saved),
             'trace_remaining_points_consistent':True,**comparison}
-    (args.results/'verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    save_verification(args.results/'verification.json', report)
     print(json.dumps(report,indent=2))
 
 

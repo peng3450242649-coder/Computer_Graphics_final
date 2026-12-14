@@ -16,6 +16,7 @@ import numpy as np
 from .analyze import decorate_axis
 from .experiment import evaluate_pair, experiment_protocol, write_csv
 from .metrics import covered_point_count, covered_point_mask
+from .output_paths import new_output
 from .paired_statistics import paired_mean_interval, BOOTSTRAP_SEED, RESAMPLES
 from .plot_results import read_csv
 from .scenes import make_scene
@@ -159,10 +160,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    output=args.output
-    if (output/'protocol.json').exists():
-        parser.error('Choose a new directory; a protocol already exists here.')
-    (output/'skeletons').mkdir(parents=True,exist_ok=True)
+    output = new_output(parser, args.output, "m2plus_study")
+    (output/'skeletons').mkdir()
     (output/'source_snapshot').mkdir(exist_ok=True)
     for source in Path(__file__).parent.glob('*.py'):
         shutil.copyfile(source,output/'source_snapshot'/source.name)

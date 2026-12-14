@@ -7,6 +7,7 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'code'))
+from cg_tree.output_paths import save_verification
 from cg_tree.asymmetric_study import LAYOUTS, SEEDS, asymmetric_scene
 from cg_tree.experiment import PARAMETERS
 from cg_tree.metrics import evaluation_points, intersecting_edges
@@ -44,7 +45,7 @@ def main():
     report=dict(exact_replayed_runs=checked,verified_input_sets=120,open_exact_three_method_pairs=30,
         seed_trunks_collision_free=True,evaluation_points_outside_obstacles=True,
         input_sampling_matches_protocol=True,protocol_and_source_snapshot_hashes_verified=True)
-    (output/'input_replay_verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    save_verification(output/'input_replay_verification.json', report)
     print(json.dumps(report))
 
 

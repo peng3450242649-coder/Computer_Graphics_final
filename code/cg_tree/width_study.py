@@ -11,6 +11,7 @@ import numpy as np
 
 from .collision import AABB
 from .experiment import evaluate_pair, experiment_protocol, summarize, write_csv
+from .output_paths import new_output
 from .paired_statistics import analyze_intervals
 from .plot_results import read_csv
 from .scenes import make_scene
@@ -74,12 +75,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    output = args.output
-    output.mkdir(parents=True, exist_ok=True)
-    if (output / 'runs.csv').exists():
-        parser.error('Choose a new output directory; completed study already exists.')
+    output = new_output(parser, args.output, "width_study")
     skeletons = output / 'skeletons'
-    skeletons.mkdir(exist_ok=True)
+    skeletons.mkdir()
     scenes = {f'corridor-{w:.2f}': corridor_scene(w, 42).obstacles for w in WIDTHS}
     protocol = experiment_protocol(SEEDS, scenes)
     protocol.update(study='predefined corridor width', clear_widths=WIDTHS,

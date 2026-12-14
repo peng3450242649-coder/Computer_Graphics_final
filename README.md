@@ -2,6 +2,10 @@
 
 计算机图形学期末项目：比较三维空间殖民算法中的基础生长 M0、碰撞拒绝 M1 与局部改向 M2，研究相同避障约束下的空间覆盖和计算代价。
 
+## 2026-12-14 更新
+
+[遮挡分析、缓存基准和演示验证](run_outputs/review_20261214/README.md)包含 900 组历史结果复算及原始计时。打开查看器后勾选 **Coverage difference → Check wall occlusion** 切换遮挡检查。原指标和历史报告保持不变。新实验默认使用独立目录，已有结果不会被合并写入。
+
 ## 当前成果
 
 - [最新报告、16 页 PPT、讲稿和一分钟演示](deliverables/release_20261210_extended/README.md)
@@ -32,7 +36,7 @@ python -m cg_tree.demo_tour
 python -m cg_tree.viewer --results ../run_outputs/asymmetric_20261210 --scene offset-walls --seed 200
 ```
 
-不运行 Python 也可直接播放 [60 秒 MP4](deliverables/release_20261210_extended/media/guided_demo.mp4)，或使用同目录 `play_demo.cmd`。根目录旧 `start_*.cmd` 保留本机 Conda 安装路径；其他电脑使用上述命令，或自行替换解释器路径。
+不运行 Python 也可直接播放 [60 秒 MP4](deliverables/release_20261210_extended/media/guided_demo.mp4)，或使用同目录 `play_demo.cmd`。Windows 可双击根目录的 `start_guided_demo.cmd`。七个入口共用 `code/launch.cmd` 查找本地环境。自定义解释器可通过环境变量 `CG_TREE_PYTHON` 指定 python.exe 完整路径。
 
 ## 实验与复现
 

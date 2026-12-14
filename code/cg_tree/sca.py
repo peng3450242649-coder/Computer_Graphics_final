@@ -99,6 +99,7 @@ def grow(
     method: str = "M0",
     obstacles: tuple[AABB, ...] = (),
     trace: GrowthTrace | None = None,
+    cache_m2: bool = True,
 ) -> GrowthResult:
     """Grow from a shared seed tree without modifying the caller's inputs.
 
@@ -151,6 +152,10 @@ def grow(
     redirected_proposals = 0
     duplicate_proposals = 0
     endpoint_tolerance = parameters.step_length * DUPLICATE_ENDPOINT_RELATIVE_TOLERANCE
+    # Parent coordinates, obstacles and step length are fixed for this grow().
+    # Cache exact headings only. Full decision capture needs all 32 candidates,
+    # and M2+ scores depend on the current point assignments.
+    cache: dict[tuple[int, bytes], Points | None] = {}
     child_endpoints: dict[int, list[Points]] = {}
     for child, parent in enumerate(parents[1:], start=1):
         child_endpoints.setdefault(int(parent), []).append(nodes[child])
@@ -196,6 +201,15 @@ def grow(
                         )
                         trace.decisions.append(decision)
                     candidate = candidates[selected] if selected is not None else None
+                elif cache_m2:
+                    key = (int(parent), headings[index].tobytes())
+                    if key not in cache:
+                        endpoint_or_none = redirected_endpoint(
+                            nodes[parent], headings[index], parameters.step_length, obstacles
+                        )
+                        # Keep just the endpoint, without retaining the candidate array.
+                        cache[key] = None if endpoint_or_none is None else endpoint_or_none.copy()
+                    candidate = cache[key]
                 else:
                     candidate = redirected_endpoint(
                         nodes[parent], headings[index], parameters.step_length, obstacles

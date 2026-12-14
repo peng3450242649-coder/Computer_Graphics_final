@@ -6,7 +6,8 @@ import sys
 from time import perf_counter
 import numpy as np
 from PIL import Image
-from .metrics import covered_point_mask
+from .collision import AABB
+from .metrics import coverage_masks
 from .saved_results import ResultSet, remaining_at_round, visible_node_count
 from .sca import METHODS
 from .scenes import DEFAULT_SEED
@@ -68,6 +69,7 @@ class ComparisonViewer:
         self.layers = {'Walls': True, 'Target crown': False, 'Attraction points': False,
                        'Remaining points': False, 'Redirected branches': False, 'Coverage difference': False}
         self.include_ui, self.export_status, self.coverage_masks = True, '', None
+        self.check_walls = False
         self.inspector = None
         self.presentation = False
         self.studio = False
@@ -212,9 +214,12 @@ class ComparisonViewer:
     def masks(self):
         if self.coverage_masks is None:
             s = self.saved
-            self.coverage_masks = tuple(covered_point_mask(s.evaluation_points, s.trees[m].nodes,
-                s.trees[m].edges, self.results.coverage_distance) for m in ('M1','M2'))
-        return self.coverage_masks
+            boxes = tuple(AABB(tuple(lo), tuple(hi)) for lo, hi in s.obstacles)
+            self.coverage_masks = tuple(coverage_masks(
+                s.evaluation_points, s.trees[m].nodes, s.trees[m].edges,
+                self.results.coverage_distance, boxes
+            ) for m in ('M1', 'M2'))
+        return tuple(pair[int(self.check_walls)] for pair in self.coverage_masks)
 
     def add_points(self, name, points, color, radius=.022):
         if len(points):
@@ -486,9 +491,15 @@ class ComparisonViewer:
         if self.phase > 0 and self.presentation:
             gui.TextUnformatted(f'Display interpolation: round {self.round} to {self.round+1}, {self.phase:.0%} | stored metrics unchanged')
         if self.layers['Coverage difference']:
+            changed, self.check_walls = gui.Checkbox('Check wall occlusion', self.check_walls)
+            if changed:
+                self.rebuild()
             m1,m2 = self.masks()
+            if width >= 1200:
+                gui.SameLine(spacing=12)
+            gui.TextUnformatted(f'Overlay: M1 {m1.mean():.2%} / M2 {m2.mean():.2%}   |   Saved metrics above use distance only')
             gain,loss = np.count_nonzero(m2 & ~m1),np.count_nonzero(m1 & ~m2)
-            gui.TextUnformatted(f'FINAL coverage: teal = M2 only ({gain}), pink = M1 only ({loss}) | net {(gain-loss)*100/len(m1):+.2f} pp')
+            gui.TextUnformatted(f'Overlay: teal = M2 only ({gain}), pink = M1 only ({loss}) | net {(gain-loss)*100/len(m1):+.2f} pp')
         if self.layers['Redirected branches'] and self.saved.trees['M2'].redirected_nodes is None:
             gui.TextUnformatted('Older archive: no redirection trace. Rerun experiment for gold branch markers.')
         gui.TextUnformatted(f'Data: {self.results.directory.name} | evaluation radius {self.results.coverage_distance:.2f}')

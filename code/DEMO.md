@@ -1,5 +1,12 @@
 # 演示与方法说明
 
+## 跨电脑启动与遮挡图层
+
+双击根目录 `start_guided_demo.cmd` 启动导览，`start_viewer.cmd` 打开自由查看。自定义解释器可设置 `CG_TREE_PYTHON`。演示重放仅允许节点坐标绝对误差不超过 1e-12，父索引、批次和剩余点仍逐项核对。正式决策导出的严格校验保持不变。
+
+在自由查看中选择 narrow / 42，打开 **Coverage difference**，再切换 **Check wall occlusion**。观察绿色和粉色点以及 Overlay 行。上方表格始终显示原指标。隐藏墙体显示不影响判交。运行 `python scripts/verify_demo_tour.py` 可验证各段导览并在新目录生成截图。
+
+
 ## 一分钟自动演示与新布局（2026-12-10）
 
 双击根目录 [start_guided_demo.cmd](../start_guided_demo.cmd)，自动串联开阔一致性、碰撞对比、成功/失败改向、平滑生长和停滞案例。空格暂停/继续，Previous/Next 切章节，Replay 重播，Explore freely 返回原查看器。完整时间表、真实截图和 [60 秒备用视频](../deliverables/tour_20261210/guided_demo.mp4) 见 [说明](../deliverables/tour_20261210/README.md)。

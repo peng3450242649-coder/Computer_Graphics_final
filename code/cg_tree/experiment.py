@@ -14,6 +14,7 @@ import numpy as np
 
 from .collision import REDIRECTION_ANGLES_DEGREES, REDIRECTION_AZIMUTHS
 from .metrics import covered_point_count, evaluation_points, intersecting_edges
+from .output_paths import new_output
 from .sca import DUPLICATE_ENDPOINT_RELATIVE_TOLERANCE, METHODS, GrowthParameters, GrowthResult, GrowthTrace, grow
 from .scenes import DEFAULT_POINT_COUNT, SCENE_OBSTACLES, Scene, make_scene
 
@@ -114,7 +115,8 @@ def evaluate_pair(scene: Scene, directory: Path, methods=METHODS) -> list[Run]:
         arrays[f"{method}_blocked_per_round"] = np.asarray(traces[method].blocked_per_round, dtype=np.int64)
 
     file = directory / f"{scene.name}_seed{scene.random_seed}.npz"
-    np.savez_compressed(file, **arrays)
+    with file.open("xb") as stream:
+        np.savez_compressed(stream, **arrays)
     return sorted(rows, key=lambda row: row.method)
 
 
@@ -197,6 +199,7 @@ def experiment_protocol(seeds, scene_obstacles):
         "redirection_angles_degrees": REDIRECTION_ANGLES_DEGREES,
         "redirection_azimuths_per_angle": REDIRECTION_AZIMUTHS,
         "duplicate_endpoint_relative_tolerance": DUPLICATE_ENDPOINT_RELATIVE_TOLERANCE,
+        "m2_search_cache": True,
         "timed_repeats": REPEATS,
         "untimed_warmups_per_method": 1,
         "python": platform.python_version(),
@@ -211,15 +214,16 @@ def experiment_protocol(seeds, scene_obstacles):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, help="new/empty directory (default: runs/experiment_<timestamp>)")
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS,
                         help="paired seeds, e.g. --seeds 42 0 1 2")
     args = parser.parse_args()
     if any(seed < 0 for seed in args.seeds) or len(set(args.seeds)) != len(args.seeds):
         parser.error("Seeds must be distinct non-negative integers.")
 
+    args.output = new_output(parser, args.output, "experiment")
     skeletons = args.output / "skeletons"
-    skeletons.mkdir(parents=True, exist_ok=True)
+    skeletons.mkdir()
     rows = []
     for scene in SCENE_OBSTACLES:
         for seed in args.seeds:

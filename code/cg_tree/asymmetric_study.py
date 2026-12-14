@@ -15,6 +15,7 @@ import numpy as np
 from .collision import AABB
 from .experiment import evaluate_pair, experiment_protocol, summarize, write_csv
 from .metrics import covered_point_count
+from .output_paths import new_output
 from .paired_statistics import analyze_intervals, paired_mean_interval
 from .plot_results import read_csv
 from .scenes import make_scene
@@ -114,10 +115,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    output=args.output
-    if (output/'protocol.json').exists():
-        parser.error('Choose a new directory; protocol already exists.')
-    (output/'skeletons').mkdir(parents=True,exist_ok=True)
+    output = new_output(parser, args.output, "asymmetric_study")
+    (output/'skeletons').mkdir()
     (output/'source_snapshot').mkdir(exist_ok=True)
     for source in Path(__file__).parent.glob('*.py'):
         shutil.copyfile(source,output/'source_snapshot'/source.name)

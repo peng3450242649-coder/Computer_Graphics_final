@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .experiment import write_csv
+from .output_paths import require_unused
 from .plot_results import read_csv
 
 BOOTSTRAP_SEED = 20261209
@@ -88,6 +89,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results', type=Path, required=True)
     args = parser.parse_args()
+    require_unused(parser, args.results / 'statistics')
     analyze_intervals(args.results)
 
 

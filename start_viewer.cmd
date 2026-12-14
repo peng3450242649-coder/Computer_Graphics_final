@@ -1,5 +1,8 @@
 @echo off
 setlocal
-cd /d "%~dp0code"
-"C:\Users\hongji\anaconda3\envs\cg_tree\python.exe" -m cg_tree.viewer --scene narrow --seed 42 --results "..\run_outputs\final_20261209"
-if errorlevel 1 pause
+pushd "%~dp0code" || exit /b 1
+call launch.cmd cg_tree.viewer --scene narrow --seed 42 --results "..\run_outputs\final_20261209" %*
+set "rc=%errorlevel%"
+popd
+if not "%rc%"=="0" pause
+exit /b %rc%

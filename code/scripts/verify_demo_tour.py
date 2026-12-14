@@ -1,4 +1,5 @@
 """Exercise guided-tour states in real OpenGL and save review images."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -11,15 +12,16 @@ import polyscope.imgui as gui
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'code'))
 from cg_tree.demo_tour import DemoTour, STARTS
+from cg_tree.output_paths import new_output
 from cg_tree.saved_results import ResultSet
 from cg_tree.decisions import verify_decisions
 
 
 def main():
-    out=ROOT/'deliverables/tour_20261210'
-    out.mkdir(exist_ok=True)
-    record=ROOT/'run_outputs/tour_20261210'
-    record.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    out = new_output(parser, args.output, "demo_check")
     tour=DemoTour(ps,gui,ResultSet(ROOT/'run_outputs/final_20261209'),ResultSet(ROOT/'run_outputs/width_study_20261209'))
     ps.set_frame_tick_limit_fps_mode('ignore_limits')
     tour.paused=True
@@ -64,13 +66,25 @@ def main():
     ps.frame_tick()
     assert tour.viewer.inspector is None and tour.viewer.panel_visible
     Image.fromarray(ps.screenshot_to_buffer(transparent_bg=False,include_UI=True)).save(out/'explore_from_decision.png')
+    viewer=tour.viewer
+    viewer.layers['Coverage difference']=True
+    viewer.set_round(viewer.saved.max_round)
+    raw=viewer.masks()
+    viewer.check_walls=True
+    viewer.rebuild()
+    clear=viewer.masks()
+    assert all(not (c & ~r).any() for c,r in zip(clear,raw))
+    assert sum(r.sum() for r in raw)>sum(c.sum() for c in clear)
+    ps.frame_tick()
+    ps.frame_tick()
+    Image.fromarray(ps.screenshot_to_buffer(transparent_bg=False,include_UI=True)).save(out/'overlay.png')
     inspect=tour.inspector
     verify_decisions(inspect.result,inspect.events,inspect.obstacles,tour.main_results.protocol['growth_parameters']['step_length'])
-    report=dict(states=checks,pause_resume_verified=True,replay_and_backward_seek_verified=True,
+    report=dict(states=checks,occlusion_overlay_verified=True,pause_resume_verified=True,replay_and_backward_seek_verified=True,
         end_holds=True,small_window_rendered=True,exit_decision_to_free_view_verified=True,
         decision_events_verified=len(inspect.events),accepted_event=inspect.events[tour.accepted].round,
         accepted_candidate=inspect.events[tour.accepted].selected+1)
-    (record/'verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (out/'verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report))
 
 
