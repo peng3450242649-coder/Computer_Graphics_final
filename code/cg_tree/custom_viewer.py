@@ -40,6 +40,7 @@ class WallEditor:
         self.error = ""
         self.handles = []
         self.window_size = None
+        self.wall_click = False
 
     def initialize(self):
         ps = self.ps
@@ -71,6 +72,7 @@ class WallEditor:
 
     def preview(self):
         """Draw only the common trunk and draft geometry, never a stale tree."""
+        self.wall_click = False
         ps = self.ps
         ps.remove_all_structures()
         base = self.trunk
@@ -218,12 +220,44 @@ class WallEditor:
                                angles=ZERO if rotation else w.angles)
         self.apply(tuple(walls))
 
+    def pick_wall(self):
+        """Select on release so camera and gizmo drags keep their original target."""
+        g = self.gui
+        io = g.GetIO()
+        if self.mode != "Single" or not self.handles or io.WantCaptureMouse:
+            self.wall_click = False
+            return
+        if g.IsMouseClicked(0):
+            self.wall_click = True
+        if not self.wall_click:
+            return
+        if io.MouseDragMaxDistanceSqr[0] > 16:
+            self.wall_click = False
+        elif g.IsMouseReleased(0):
+            self.wall_click = False
+            x, y = g.GetMousePos()
+            width, height = self.ps.get_window_size()
+            # Thin crown/grid lines and the seed trunk may lie over a wall.
+            for dx, dy in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3), (6, 0), (-6, 0)):
+                if not (0 <= x + dx < width and 0 <= y + dy < height):
+                    continue
+                hit = self.ps.pick(screen_coords=(x + dx, y + dy))
+                if not hit.is_hit and dx == dy == 0:
+                    return
+                for i, (frame, panel) in enumerate(self.handles):
+                    if hit.structure_name in (frame.get_name(), panel.get_name()):
+                        if i != self.selected:
+                            self.select(i)
+                            self.ps.request_redraw()
+                        return
+
     def sync_drag(self):
         if not self.layout.walls:
             return
         transform = self.gizmo.get_transform()
         if np.array_equal(transform, self.last_transform):
             return
+        self.wall_click = False
         self.last_transform = transform.copy()
         if self.rotate:
             self.turn_to(angles_from_matrix(transform[:3, :3]), dragging=True)
@@ -338,7 +372,9 @@ class WallEditor:
             if self.choice(mode, self.mode == mode):
                 self.set_mode(mode)
             g.EndDisabled()
-        if self.mode != "Single":
+        if self.mode == "Single":
+            g.TextColored(ACCENT, "Click a wall in 3D to select it.")
+        else:
             g.TextColored(MUTED, "Linked")
             for i in range(len(walls)):
                 if i % 6 != 0 or i == 0:
@@ -409,6 +445,7 @@ class WallEditor:
     def editor_controls(self):
         g = self.gui
         self.sync_drag()
+        self.pick_wall()
         size = self.ps.get_window_size()
         if size != self.window_size:
             self.fit()
