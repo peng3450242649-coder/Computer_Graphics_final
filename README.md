@@ -2,7 +2,7 @@
 
 计算机图形学期末项目：比较三维空间殖民算法中的基础生长 M0、碰撞拒绝 M1 与局部改向 M2，研究相同避障约束下的空间覆盖和计算代价。
 
-双击 [start_custom_walls.cmd](start_custom_walls.cmd) 可拖动和增删墙体，修改尺寸与种子后重新生成三棵树。[自定义场景操作与验证记录](docs/custom-walls/README.md)包含界面截图和复现步骤。
+双击 [start_custom_walls.cmd](start_custom_walls.cmd) 可联动平移、对称调宽、三轴旋转和增删墙体，修改尺寸与种子后重新生成三棵树。[自定义场景操作与验证记录](docs/custom-walls/README.md)包含界面截图和复现步骤。
 
 ## 2026-12-14 更新
 

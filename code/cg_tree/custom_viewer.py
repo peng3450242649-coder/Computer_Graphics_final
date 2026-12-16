@@ -1,4 +1,4 @@
-"""Edit axis-aligned walls in 3D, then grow all three policies on the new layout."""
+"""Move and rotate walls in 3D, then grow all three policies on the new layout."""
 
 import argparse
 from dataclasses import replace
@@ -9,6 +9,8 @@ import numpy as np
 from .custom_scene import Layout, Wall, generate, walls_from_preset
 from .presentation_geometry import BOX_FACES
 from .scenes import DEFAULT_SEED, make_scene
+from .wall_transforms import (ZERO, angles_from_matrix, corridor, pivot, rotated, rotation_matrix,
+                              set_gap, translated)
 from .viewer import BOX_EDGES, ComparisonViewer, crown_wireframe
 
 ACCENT = (.42, .90, .79, 1.)
@@ -28,6 +30,10 @@ class WallEditor:
         self.trunk = make_scene()
         self.layout = Layout(walls_from_preset("narrow"), seed)
         self.selected = 0
+        self.homes = list(self.layout.walls)
+        self.linked = {0, 1}
+        self.mode = 'Group'
+        self.rotate = False
         self.camera = "Oblique"
         self.generated = self.results = self.viewer = None
         self.pending = False
@@ -37,7 +43,7 @@ class WallEditor:
 
     def initialize(self):
         ps = self.ps
-        ps.set_program_name("Garden trees | Custom walls")
+        ps.set_program_name("Garden trees | Wall Studio 3D")
         ps.set_use_prefs_file(False)
         ps.init()
         ps.set_window_size(1440, 900)
@@ -47,7 +53,7 @@ class WallEditor:
         ps.set_up_dir("z_up")
         ps.set_ui_scale(1.)
         ps.set_SSAA_factor(2)
-        self.gizmo = ps.add_transformation_gizmo("Move selected wall")
+        self.gizmo = ps.add_transformation_gizmo("Wall transform")
         self.gizmo.set_allow_translation(True)
         self.gizmo.set_allow_rotation(False)
         self.gizmo.set_allow_scaling(False)
@@ -88,17 +94,58 @@ class WallEditor:
             self.handles.append((frame, panel))
         self.select(self.selected)
 
+    @property
+    def indices(self):
+        return (self.selected, *sorted(self.linked - {self.selected}))
+
     def select(self, index):
+        old = self.selected
         self.selected = index
-        self.gizmo.set_enabled(bool(self.layout.walls))
-        if self.layout.walls:
-            self.gizmo.set_position(self.layout.walls[index].center)
+        if not self.layout.walls:
+            self.linked = set()
+        elif self.mode == "Single":
+            self.linked = {index}
+        elif self.mode == "Symmetric" and index not in self.linked:
+            self.linked = {index, old}
+        else:
+            self.linked.add(index)
+        self.place_gizmo()
         self.highlight()
+
+    def set_mode(self, mode):
+        self.mode = mode
+        if mode == "Single":
+            self.linked = {self.selected}
+        elif mode == "Group":
+            self.linked = set(range(len(self.layout.walls)))
+        elif len(self.linked) != 2:
+            self.linked = {self.selected, (self.selected + 1) % len(self.layout.walls)}
+        self.select(self.selected)
+
+    def anchor(self):
+        if self.mode == "Group" or self.rotate:
+            return pivot(self.layout.walls, self.indices)
+        return np.asarray(self.layout.walls[self.selected].center)
+
+    def place_gizmo(self):
+        g = self.gizmo
+        g.set_enabled(bool(self.layout.walls))
+        if not self.layout.walls:
+            return
+        g.set_allow_translation(not self.rotate)
+        g.set_allow_rotation(self.rotate)
+        g.set_gizmo_scale(1.25 if self.rotate else 1.)
+        transform = np.eye(4)
+        transform[:3, 3] = self.anchor()
+        if self.rotate:
+            transform[:3, :3] = rotation_matrix(self.layout.walls[self.selected].angles)
+        g.set_transform(transform)
+        self.last_transform = g.get_transform().copy()
 
     def highlight(self):
         self.hits = self.layout.conflicts(self.trunk)
         for i, (frame, panel) in enumerate(self.handles):
-            active = i == self.selected
+            active = i in self.linked
             color = (.02, .51, .51) if active else (.41, .51, .61)
             if i + 1 in self.hits:
                 color = (.90, .20, .12)
@@ -107,47 +154,81 @@ class WallEditor:
             panel.set_color(color)
             panel.set_transparency(.28 if active else .14)
 
-    def set_walls(self, walls, index=0):
+    def set_walls(self, walls, index=0, *, homes=None):
         self.layout = replace(self.layout, walls=tuple(walls))
+        self.homes = list(walls) if homes is None else homes
         self.selected = index
+        self.mode = "Group" if homes is None and len(walls) > 1 else "Single"
+        self.linked = set(range(len(walls))) if self.mode == "Group" else {index}
+        self.rotate = False
         self.error = ""
         self.preview()
 
     def add_wall(self):
         walls = self.layout.walls
-        # Find a distinct starting position. Existing walls are never moved.
         y = 1.
         while any(w.center == (0., y, 2.) for w in walls):
             y = round(y + .25, 3)
-        self.set_walls((*walls, Wall((0., y, 2.), (2., .15, 4.))), len(walls))
+        wall = Wall((0., y, 2.), (2., .15, 4.))
+        self.set_walls((*walls, wall), len(walls), homes=[*self.homes, wall])
 
     def delete_wall(self):
         walls = list(self.layout.walls)
         del walls[self.selected]
-        self.set_walls(walls, max(0, min(self.selected, len(walls) - 1)))
+        del self.homes[self.selected]
+        self.set_walls(walls, max(0, min(self.selected, len(walls) - 1)), homes=self.homes)
 
-    def update_wall(self, wall, *, dragging=False):
-        walls = list(self.layout.walls)
-        if wall == walls[self.selected]:
+    def apply(self, walls, *, dragging=False):
+        previous = self.layout.walls
+        if walls == previous:
             return
-        walls[self.selected] = wall
         self.layout = replace(self.layout, walls=tuple(walls))
         self.error = ""
-        frame, panel = self.handles[self.selected]
-        corners = wall.corners()
-        frame.update_node_positions(corners)
-        panel.update_vertex_positions(corners)
+        for i, wall in enumerate(walls):
+            if wall != previous[i]:
+                frame, panel = self.handles[i]
+                corners = wall.corners()
+                frame.update_node_positions(corners)
+                panel.update_vertex_positions(corners)
         if not dragging:
-            self.gizmo.set_position(wall.center)
+            self.place_gizmo()
         self.highlight()
         self.ps.request_redraw()
 
+    def move_to(self, position, dragging=False):
+        walls = self.layout.walls
+        origin = pivot(walls, self.indices) if self.mode == "Group" else walls[self.selected].center
+        delta = np.subtract(position, origin)
+        self.apply(translated(walls, self.indices, delta, self.mode == "Symmetric"), dragging=dragging)
+
+    def turn_to(self, angles, dragging=False):
+        walls = self.layout.walls
+        old = rotation_matrix(walls[self.selected].angles)
+        delta = rotation_matrix(angles) @ old.T
+        updated = list(rotated(walls, self.indices, delta))
+        # Keep the exact Euler representation entered by the user, including at +/-90 degrees.
+        updated[self.selected] = replace(updated[self.selected], angles=angles)
+        self.apply(tuple(updated), dragging=dragging)
+
+    def reset(self, position, rotation):
+        walls = list(self.layout.walls)
+        for i in self.indices:
+            w = walls[i]
+            walls[i] = replace(w, center=self.homes[i].center if position else w.center,
+                               angles=ZERO if rotation else w.angles)
+        self.apply(tuple(walls))
+
     def sync_drag(self):
-        if self.layout.walls:
-            center = xyz(self.gizmo.get_position())
-            wall = self.layout.walls[self.selected]
-            if center != wall.center:
-                self.update_wall(replace(wall, center=center), dragging=True)
+        if not self.layout.walls:
+            return
+        transform = self.gizmo.get_transform()
+        if np.array_equal(transform, self.last_transform):
+            return
+        self.last_transform = transform.copy()
+        if self.rotate:
+            self.turn_to(angles_from_matrix(transform[:3, :3]), dragging=True)
+        else:
+            self.move_to(xyz(transform[:3, 3]), dragging=True)
 
     def fit(self):
         """Keep the editor beside the model. Do not move the camera during a drag."""
@@ -210,41 +291,120 @@ class WallEditor:
         if back:
             self.edit()
 
+    def choice(self, label, active):
+        g = self.gui
+        g.PushStyleColor(g.ImGuiCol_Button, (.02, .45, .42, 1.) if active else (.20, .27, .32, 1.))
+        clicked = g.Button(label)
+        g.PopStyleColor()
+        return clicked
+
+    def vector_field(self, key, label, values):
+        g = self.gui
+        g.TextUnformatted(label)
+        width = (g.GetContentRegionAvail()[0] - 16) / 3
+        result = list(values)
+        for axis, name in enumerate("XYZ"):
+            if axis:
+                g.SameLine(spacing=8)
+            g.SetNextItemWidth(width)
+            options = dict(v_min=.001, v_max=100., flags=g.ImGuiSliderFlags_AlwaysClamp) if key == "size" else {}
+            step, fmt = (.5, "%.2f") if key == "angles" else (.01, "%.3f")
+            changed, value = g.DragFloat(f"##{key}{name}", values[axis], step,
+                                         format=name + "  " + fmt, **options)
+            if changed:
+                result[axis] = round(float(value), 3)
+        return tuple(result) if tuple(result) != tuple(values) else None
+
     def fields(self):
         g = self.gui
         walls = self.layout.walls
         if not walls:
             g.TextWrapped("Open space. Add a wall to start editing.")
             return
-        g.SetNextItemWidth(-1.)
-        labels = [f"Wall {i+1}   /   {len(walls)}" for i in range(len(walls))]
-        changed, index = g.Combo("##selected-wall", self.selected, labels)
+        g.SetNextItemWidth(145.)
+        labels = [f"Wall {i+1} / {len(walls)}" for i in range(len(walls))]
+        changed, index = g.Combo("##active", self.selected, labels)
         if changed:
             self.select(index)
-        wall = walls[self.selected]
-        for key, label in (("center", "Center"), ("size", "Full size")):
-            g.Spacing()
-            g.TextUnformatted(label)
-            values = list(getattr(wall, key))
-            width = (g.GetContentRegionAvail()[0] - 16) / 3
-            for axis, name in enumerate("XYZ"):
-                if axis:
-                    g.SameLine(spacing=8)
-                g.SetNextItemWidth(width)
-                options = dict(v_min=.001, v_max=100., flags=g.ImGuiSliderFlags_AlwaysClamp) if key == "size" else {}
-                changed, value = g.DragFloat(f"##{key}{name}", values[axis], .01,
-                                               format=name + "  %.3f", **options)
+        g.SameLine()
+        if g.Button("Delete active"):
+            self.delete_wall()
+            return
+
+        for i, mode in enumerate(("Single", "Group", "Symmetric")):
+            if i:
+                g.SameLine()
+            g.BeginDisabled(i > 0 and len(walls) < 2)
+            if self.choice(mode, self.mode == mode):
+                self.set_mode(mode)
+            g.EndDisabled()
+        if self.mode != "Single":
+            g.TextColored(MUTED, "Linked")
+            for i in range(len(walls)):
+                if i % 6 != 0 or i == 0:
+                    g.SameLine()
+                g.BeginDisabled(i == self.selected)
+                if self.choice(str(i + 1), i in self.linked):
+                    if self.mode == "Symmetric":
+                        self.linked = {self.selected, i}
+                    else:
+                        self.linked ^= {i}
+                    self.select(self.selected)
+                g.EndDisabled()
+
+        g.Separator()
+        if self.choice("Move", not self.rotate):
+            self.rotate = False
+            self.place_gizmo()
+        g.SameLine()
+        if self.choice("Rotate", self.rotate):
+            self.rotate = True
+            self.place_gizmo()
+        g.SameLine()
+        g.TextColored(MUTED, f"{len(self.indices)} selected")
+        g.TextColored(MUTED, "Drag in 3D or Ctrl + click a number.")
+        w = walls[self.selected]
+        group = self.mode == "Group"
+        center = pivot(walls, self.indices) if group else w.center
+        position = self.vector_field("center", "Group center" if group else "Active wall center", center)
+        if position is not None:
+            self.move_to(position)
+        angles = self.vector_field("angles", "Active rotation (degrees)  /  XYZ", w.angles)
+        if angles is not None:
+            self.turn_to(angles)
+        size = self.vector_field("size", "Active size  /  local XYZ", w.size)
+        if size is not None:
+            changed = list(self.layout.walls)
+            changed[self.selected] = replace(changed[self.selected], size=size)
+            self.apply(tuple(changed))
+        if g.Button("Reset move"):
+            self.reset(True, False)
+        g.SameLine()
+        if g.Button("Reset angles"):
+            self.reset(False, True)
+        g.SameLine()
+        if g.Button("Reset both"):
+            self.reset(True, True)
+
+        if self.mode != "Single" and len(self.indices) == 2:
+            g.Separator()
+            pair = corridor(self.layout.walls, self.indices)
+            if pair is None:
+                g.TextColored(WARNING, "Width requires parallel wall faces.")
+            else:
+                width = float(pair[1])
+                g.TextColored(WARNING if width < 0 else ACCENT, f"Clear width   {width:.3f}" +
+                              ("   /   overlap" if width < 0 else ""))
+                g.SetNextItemWidth(-1.)
+                changed, value = g.SliderFloat("##gap", max(0., width), 0., max(3., width), "%.3f",
+                                                g.ImGuiSliderFlags_AlwaysClamp)
                 if changed:
-                    values[axis] = value
-                    wall = replace(wall, **{key: xyz(values)})
-                    self.update_wall(wall)
-        g.Spacing()
-        g.TextColored(MUTED, "Drag arrows in 3D or drag a number.")
-        g.TextColored(MUTED, "Ctrl + click a number to type.")
-        g.Spacing()
-        g.TextColored(MUTED, "Collision bounds     X        Y        Z")
-        for label, values in (("Min", wall.box.lower), ("Max", wall.box.upper)):
-            g.TextUnformatted(label + "    " + "     ".join(f"{v: .4f}" for v in values))
+                    self.apply(set_gap(self.layout.walls, self.indices, round(value, 3)))
+                for i, value in enumerate((.60, .84, 1.20)):
+                    if i:
+                        g.SameLine()
+                    if g.Button(f"{value:.2f}", ((self.dock - 48) / 3, 0)):
+                        self.apply(set_gap(self.layout.walls, self.indices, value))
 
     def editor_controls(self):
         g = self.gui
@@ -256,10 +416,10 @@ class WallEditor:
         g.SetNextWindowSize((self.dock, max(180, size[1]-28)), g.ImGuiCond_Always)
         g.PushStyleColor(g.ImGuiCol_WindowBg, (.075, .13, .16, .98))
         g.PushStyleVar(g.ImGuiStyleVar_WindowPadding, (16., 16.))
-        g.PushStyleVar(g.ImGuiStyleVar_FramePadding, (6., 6.))
+        g.PushStyleVar(g.ImGuiStyleVar_FramePadding, (6., 4.))
         flags = g.ImGuiWindowFlags_NoTitleBar | g.ImGuiWindowFlags_NoMove | g.ImGuiWindowFlags_NoResize
         g.Begin("Custom walls", flags=flags)
-        g.TextColored(ACCENT, "GARDEN TREES    /    WALL EDITOR")
+        g.TextColored(ACCENT, "GARDEN TREES    /    WALL STUDIO 3D")
         g.Spacing()
         g.TextUnformatted("Layout")
         for i, (name, preset) in enumerate((("Open", "open"), ("One wall", "one-wall"), ("Corridor", "narrow"))):
@@ -269,21 +429,15 @@ class WallEditor:
                 self.set_walls(walls_from_preset(preset))
                 self.fit()
         g.Spacing()
-        g.SetNextItemWidth(150.)
+        g.SetNextItemWidth(116.)
         changed, seed = g.InputInt("Random seed", self.layout.seed)
         if changed:
             self.layout = replace(self.layout, seed=seed)
             self.error = ""
-        g.Spacing()
-        g.Separator()
-        g.Spacing()
+        g.SameLine()
         if g.Button("+ Add wall"):
             self.add_wall()
-        g.SameLine()
-        g.BeginDisabled(not self.layout.walls)
-        if g.Button("Delete selected"):
-            self.delete_wall()
-        g.EndDisabled()
+        g.Separator()
         self.fields()
         g.Spacing()
         g.Separator()
@@ -295,9 +449,6 @@ class WallEditor:
         if g.Button("Fit view") or changed:
             self.camera = cameras[index]
             self.fit()
-        g.Spacing()
-        g.TextColored(MUTED, "Green rings   Target crown")
-        g.TextColored(MUTED, "Brown line    Fixed seed trunk")
         g.Spacing()
         g.Separator()
         g.Spacing()

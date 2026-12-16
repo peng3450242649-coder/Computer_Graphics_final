@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import numpy as np
+from .collision import restore_boxes
 from .sca import METHODS
 
 @dataclass
@@ -26,6 +27,11 @@ class SavedScene:
     crown_center: np.ndarray
     crown_radii: np.ndarray
     seed_node_count: int
+    angles: np.ndarray | None = None
+
+    @property
+    def boxes(self):
+        return restore_boxes(self.obstacles, self.angles)
 
     @property
     def max_round(self):
@@ -57,7 +63,8 @@ def load_scene(path, stats):
                 data[f'{m}_redirected_nodes'] if f'{m}_redirected_nodes' in data else None,
                 stats[m])
         return SavedScene(trees, data['obstacles'], data['attraction_points'], data['evaluation_points'],
-                          data['crown_center'], data['crown_radii'], len(data['seed_nodes']))
+                          data['crown_center'], data['crown_radii'], len(data['seed_nodes']),
+                          data.get('obstacle_angles_deg'))
 
 
 class ResultSet:

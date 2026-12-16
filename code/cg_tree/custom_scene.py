@@ -2,16 +2,16 @@
 
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime
-from itertools import product
 import json
 from pathlib import Path
 
 import numpy as np
 
-from .collision import AABB, segment_intersects_aabb
+from .collision import AABB, OBB, segment_intersects_aabb
 from .experiment import evaluate_pair, experiment_protocol, write_csv
 from .saved_results import ResultSet
 from .scenes import DEFAULT_SEED, SCENE_OBSTACLES, make_scene
+from .wall_transforms import ZERO, triple
 
 OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "runs" / "custom_walls"
 XYZ = tuple[float, float, float]
@@ -21,20 +21,21 @@ XYZ = tuple[float, float, float]
 class Wall:
     center: XYZ
     size: XYZ
+    angles: XYZ = ZERO
 
     @property
     def box(self) -> AABB:
         if not all(d >= .001 for d in self.size):
             raise ValueError("Each wall size must be at least 0.001.")
         half = np.asarray(self.size) / 2
-        # The editor uses three decimal places. Keep exact half-steps at faces.
-        lo = tuple(map(float, np.round(self.center - half, 4)))
-        hi = tuple(map(float, np.round(self.center + half, 4)))
+        lo = triple(np.round(self.center - half, 12))
+        hi = triple(np.round(self.center + half, 12))
+        if any(angle % 360 for angle in self.angles):
+            return OBB(lo, hi, self.angles)
         return AABB(lo, hi)
 
     def corners(self):
-        box = self.box
-        return np.array(list(product(*zip(box.lower, box.upper))))
+        return self.box.corners()
 
 
 def walls_from_preset(name):
@@ -52,10 +53,11 @@ class Layout:
 
     def conflicts(self, trunk):
         """One-based wall numbers. A grazing face counts as a hit."""
-        return tuple(i for i, wall in enumerate(self.walls, 1)
-                     if any(segment_intersects_aabb(trunk.seed_nodes[parent],
-                                                     trunk.seed_nodes[child], wall.box)
-                            for child, parent in enumerate(trunk.seed_parents[1:], 1)))
+        edges = [(trunk.seed_nodes[parent], trunk.seed_nodes[child])
+                 for child, parent in enumerate(trunk.seed_parents[1:], 1)]
+        boxes = (wall.box for wall in self.walls)
+        return tuple(i for i, box in enumerate(boxes, 1)
+                     if any(segment_intersects_aabb(a, b, box) for a, b in edges))
 
     def scene(self):
         if self.seed < 0:
@@ -66,8 +68,13 @@ class Layout:
             raise ValueError(f"Wall(s) {', '.join(map(str, hits))} touch the seed trunk. Move or resize.")
         boxes = tuple(w.box for w in self.walls)
         center, radii = np.array(base.crown_center), np.array(base.crown_radii)
-        if any(np.all(b.lower <= center - radii) and np.all(b.upper >= center + radii) for b in boxes):
-            raise ValueError("A wall covers the entire crown. Leave room for evaluation points.")
+        for box in boxes:
+            local_center, extent = center, radii
+            if isinstance(box, OBB):
+                local_center = box.local(center)
+                extent = np.linalg.norm(radii[:, None] * box.rotation, axis=0)
+            if np.all(box.lower <= local_center - extent) and np.all(box.upper >= local_center + extent):
+                raise ValueError("A wall covers the entire crown. Leave room for evaluation points.")
         return replace(base, name="custom", obstacles=boxes)
 
 

@@ -26,7 +26,7 @@ class GrowthTransition:
             n = visible_node_count(saved.seed_node_count,tree.batches,r)
             nodes = tree.nodes[:n]
             edges = tree.edges[tree.edges[:,1]<n]
-            leaves = leaf_mesh(nodes,edges,saved.seed_node_count,saved.obstacles,density) if foliage else None
+            leaves = leaf_mesh(nodes,edges,saved.seed_node_count,saved.obstacles,density,getattr(saved, "angles", None)) if foliage else None
             self.frames.append(GrowthFrame(nodes,edges,branch_radii(n,edges),leaves))
         self.old,self.new = self.frames
         self.old_n = len(self.old.nodes)

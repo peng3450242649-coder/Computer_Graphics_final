@@ -8,6 +8,8 @@ import zlib
 
 import numpy as np
 
+from .collision import OBB, restore_boxes
+
 
 LEAF_FACES = np.array(((0,2,1),(0,3,2),
     (1,2,5),(1,5,4),(2,3,6),(2,6,5),
@@ -29,7 +31,7 @@ class Foliage:
         return len(self.attachments)
 
 
-def leaf_mesh(nodes, edges, seed_node_count, obstacles=(), density=5):
+def leaf_mesh(nodes, edges, seed_node_count, obstacles=(), density=5, angles=None):
     """Decorate the last three visible segments of each twig, skipping seed wood.
 
     Geometry-derived random seeds give identical shared twigs identical leaves,
@@ -82,6 +84,12 @@ def leaf_mesh(nodes, edges, seed_node_count, obstacles=(), density=5):
     high = np.maximum(blades.max(axis=1),attachment)
     walls = np.asarray(obstacles).reshape(-1,2,3)
     touching = np.all(high[:,None,:]>=walls[None,:,0,:],axis=2) & np.all(low[:,None,:]<=walls[None,:,1,:],axis=2)
+    if angles is not None:
+        for i, box in enumerate(restore_boxes(walls, angles)):
+            if isinstance(box, OBB):
+                local = box.local(np.concatenate((blades, attachment[:, None, :]), axis=1))
+                touching[:, i] = (np.all(local.max(axis=1) >= box.slabs.lower, axis=1)
+                                  & np.all(local.min(axis=1) <= box.slabs.upper, axis=1))
     keep = ~touching.any(axis=1)
     green = np.array((.16,.36,.12))+shade[:,None]*np.array((.16,.18,.06))
     colors = green[:,None,:]*np.array([1.06,.94]*6)[None,:,None]

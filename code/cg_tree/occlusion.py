@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 
-from .collision import AABB
 from .experiment import write_csv
 from .metrics import coverage_masks
 from .output_paths import new_output
@@ -16,7 +15,7 @@ from .saved_results import ResultSet
 
 
 def compare(saved, distance):
-    boxes = tuple(AABB(tuple(lo), tuple(hi)) for lo, hi in saved.obstacles)
+    boxes = saved.boxes
     points = saved.evaluation_points
     row = {"evaluation_points": len(points)}
     for method in ("M0", "M1", "M2"):

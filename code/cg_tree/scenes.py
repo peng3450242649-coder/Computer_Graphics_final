@@ -73,7 +73,7 @@ def sample_crown(
         in_ball = np.einsum("ij,ij->i", candidates, candidates) <= 1.0
         valid = center_array + candidates[in_ball] * radii_array
         for box in excluded_boxes:
-            inside = np.all((valid >= box.lower) & (valid <= box.upper), axis=1)
+            inside = box.contains(valid)
             valid = valid[~inside]
         count = min(len(valid), size - filled)
         points[filled:filled + count] = valid[:count]

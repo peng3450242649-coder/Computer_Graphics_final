@@ -2,7 +2,7 @@
 from itertools import product
 import numpy as np
 
-from .collision import REDIRECTION_ANGLES_DEGREES, REDIRECTION_AZIMUTHS
+from .collision import OBB, REDIRECTION_ANGLES_DEGREES, REDIRECTION_AZIMUTHS
 from .decisions import capture_decisions
 
 BLOCKED = (.86, .23, .25)
@@ -72,10 +72,13 @@ class DecisionInspector:
             context = ps.register_curve_network('Existing branches', self.result.nodes[:count], edges[local], color=(.54,.58,.60))
             context.set_radius(.003, relative=False)
         for i, box in enumerate(self.obstacles):
-            lo = np.maximum(box.lower, event.start - .45)
-            hi = np.minimum(box.upper, event.start + .45)
+            center = box.local(event.start) if isinstance(box, OBB) else event.start
+            lo = np.maximum(box.lower, center - .45)
+            hi = np.minimum(box.upper, center + .45)
             if np.all(lo < hi):
                 corners = np.array(list(product(*zip(lo, hi))))
+                if isinstance(box, OBB):
+                    corners = box.world(corners)
                 wall = ps.register_surface_mesh(f'Local wall patch {i}', corners, BOX_FACES, color=(.50,.56,.64))
                 wall.set_transparency(.18)
                 wire = ps.register_curve_network(f'Wall patch boundary {i}', corners, BOX_EDGES, color=(.52,.58,.63))

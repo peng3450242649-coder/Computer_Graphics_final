@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .collision import AABB, intersects_obstacles
+from .collision import intersects_obstacles, restore_boxes
 from .output_paths import new_output
 from .sca import GrowthParameters, GrowthTrace, grow
 
@@ -18,7 +18,7 @@ def capture_decisions(directory, scene, seed, *, for_display=False):
     directory = Path(directory)
     protocol = json.loads((directory / 'protocol.json').read_text(encoding='utf-8'))
     with np.load(directory / 'skeletons' / f'{scene}_seed{seed}.npz') as data:
-        obstacles = tuple(AABB(tuple(lo), tuple(hi)) for lo, hi in data['obstacles'])
+        obstacles = restore_boxes(data['obstacles'], data.get('obstacle_angles_deg'))
         trace = GrowthTrace(capture_decisions=True)
         result = grow(data['attraction_points'], data['seed_nodes'], data['seed_parents'],
                       GrowthParameters(**protocol['growth_parameters']), method='M2',

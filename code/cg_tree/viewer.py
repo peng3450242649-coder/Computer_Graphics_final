@@ -6,7 +6,6 @@ import sys
 from time import perf_counter
 import numpy as np
 from PIL import Image
-from .collision import AABB
 from .metrics import coverage_masks
 from .saved_results import ResultSet, remaining_at_round, visible_node_count
 from .sca import METHODS
@@ -93,7 +92,10 @@ class ComparisonViewer:
         points = []
         for saved in results.saved.values():
             points.extend(t.nodes for t in saved.trees.values())
-            points.append(saved.obstacles.reshape(-1, 3))
+            if saved.angles is None:
+                points.append(saved.obstacles.reshape(-1, 3))
+            else:
+                points.extend(box.corners() for box in saved.boxes)
             points.append(saved.crown_center + np.asarray(list(product((-1,1),repeat=3)))*saved.crown_radii)
         self.points = np.vstack(points)
         self.spacing = np.ptp(self.points @ VIEW_RIGHT) + 1.0
@@ -214,7 +216,7 @@ class ComparisonViewer:
     def masks(self):
         if self.coverage_masks is None:
             s = self.saved
-            boxes = tuple(AABB(tuple(lo), tuple(hi)) for lo, hi in s.obstacles)
+            boxes = s.boxes
             self.coverage_masks = tuple(coverage_masks(
                 s.evaluation_points, s.trees[m].nodes, s.trees[m].edges,
                 self.results.coverage_distance, boxes
@@ -277,7 +279,7 @@ class ComparisonViewer:
                 mesh.add_color_quantity('Branch policy', wood[owners], defined_on='faces', enabled=True)
                 if self.foliage:
                     leaves = animated_leaves if animated_leaves is not None else leaf_mesh(
-                        nodes, edges, saved.seed_node_count,saved.obstacles, self.leaf_density)
+                        nodes, edges, saved.seed_node_count,saved.obstacles, self.leaf_density, saved.angles)
                     self.leaf_counts[method] = leaves.count
                     if leaves.count:
                         surface = ps.register_surface_mesh(f'{method} leaves', leaves.vertices+offset,
@@ -300,8 +302,8 @@ class ComparisonViewer:
                 soil_faces = np.column_stack((np.zeros(48,dtype=int),np.arange(48)+1,np.roll(np.arange(48),-1)+1))
                 ps.register_surface_mesh(f'{method} planting bed',soil+offset,soil_faces,color=(.44,.36,.25))
             if self.layers['Walls']:
-                for number,(lower,upper) in enumerate(saved.obstacles):
-                    corners = np.asarray(list(product(*zip(lower,upper))))
+                for number, box in enumerate(saved.boxes):
+                    corners = box.corners()
                     wall = ps.register_curve_network(f'{method} wall {number}',corners+offset,BOX_EDGES,color=WALL_COLOR)
                     wall.set_radius(.010,relative=False)
                     if self.presentation:

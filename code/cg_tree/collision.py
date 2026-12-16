@@ -1,10 +1,14 @@
 """Closed segment–AABB tests and deterministic local redirection."""
 
 from dataclasses import dataclass
+from functools import cached_property
+from itertools import product
 from math import cos, isfinite, radians, sin, tau
 
 import numpy as np
 from numpy.typing import NDArray
+
+from .wall_transforms import rotation_matrix
 
 Vector = NDArray[np.float64]
 REDIRECTION_ANGLES_DEGREES = (15, 30, 45, 60)
@@ -32,9 +36,56 @@ class AABB:
         ):
             raise ValueError("AABB bounds must be finite, ordered 3D coordinates.")
 
+    def corners(self):
+        return np.array(list(product(*zip(self.lower, self.upper))))
+
+    def contains(self, points):
+        return np.all((points >= self.lower) & (points <= self.upper), axis=-1)
+
+
+@dataclass(frozen=True)
+class OBB(AABB):
+    """Bounds before rotation. Rotate about the box center, preserving world units."""
+    angles: tuple[float, float, float]
+
+    @cached_property
+    def rotation(self):
+        return rotation_matrix(self.angles)
+
+    @cached_property
+    def center(self):
+        return (np.asarray(self.lower) + self.upper) / 2
+
+    @cached_property
+    def slabs(self):
+        # Preserve closed-face contact after round-off in inverse rotations.
+        pad = 32 * np.finfo(float).eps * max(1., np.max(np.abs((self.lower, self.upper))))
+        return AABB(tuple(np.asarray(self.lower) - pad), tuple(np.asarray(self.upper) + pad))
+
+    def local(self, points):
+        return (points - self.center) @ self.rotation + self.center
+
+    def world(self, points):
+        return (points - self.center) @ self.rotation.T + self.center
+
+    def corners(self):
+        return self.world(super().corners())
+
+    def contains(self, points):
+        return self.slabs.contains(self.local(points))
+
+
+def restore_boxes(bounds, angles=None):
+    """Older NPZ files have no angles. Mixed runs keep the original AABB path at zero."""
+    return tuple(OBB(tuple(lo), tuple(hi), tuple(angles[i]))
+                 if angles is not None and np.any(angles[i]) else AABB(tuple(lo), tuple(hi))
+                 for i, (lo, hi) in enumerate(bounds))
+
 
 def segment_intersects_aabb(start: Vector, end: Vector, box: AABB) -> bool:
     """Clip the segment parameter interval against the three closed box slabs."""
+    if isinstance(box, OBB):
+        start, end, box = box.local(start), box.local(end), box.slabs
     enter, exit_ = 0.0, 1.0
     for coordinate, target, lower, upper in zip(start, end, box.lower, box.upper):
         delta = float(target) - float(coordinate)
@@ -58,6 +109,8 @@ def intersects_obstacles(start: Vector, end: Vector, obstacles: tuple[AABB, ...]
 
 def segments_intersect_aabb(start: Vector, ends: NDArray[np.float64], box: AABB) -> NDArray[np.bool_]:
     """Closed slab test with a common start (3,) or paired starts (N, 3)."""
+    if isinstance(box, OBB):
+        start, ends, box = box.local(start), box.local(ends), box.slabs
     enter = np.zeros(len(ends))
     exit_ = np.ones(len(ends))
     hits = np.ones(len(ends), dtype=bool)

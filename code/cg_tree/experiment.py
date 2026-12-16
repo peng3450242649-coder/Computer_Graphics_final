@@ -12,7 +12,7 @@ from time import perf_counter
 
 import numpy as np
 
-from .collision import REDIRECTION_ANGLES_DEGREES, REDIRECTION_AZIMUTHS
+from .collision import OBB, REDIRECTION_ANGLES_DEGREES, REDIRECTION_AZIMUTHS
 from .metrics import covered_point_count, evaluation_points, intersecting_edges
 from .output_paths import new_output
 from .sca import DUPLICATE_ENDPOINT_RELATIVE_TOLERANCE, METHODS, GrowthParameters, GrowthResult, GrowthTrace, grow
@@ -78,6 +78,9 @@ def evaluate_pair(scene: Scene, directory: Path, methods=METHODS) -> list[Run]:
         "crown_radii": np.asarray(scene.crown_radii),
         "obstacles": np.asarray([(box.lower, box.upper) for box in scene.obstacles]).reshape(-1, 2, 3),
     }
+    if any(isinstance(box, OBB) for box in scene.obstacles):
+        arrays["obstacle_angles_deg"] = np.array([getattr(box, "angles", (0., 0., 0.))
+                                                  for box in scene.obstacles])
     rows = []
     for method, result in results.items():
         edges = result.edges

@@ -8,7 +8,6 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from cg_tree.output_paths import save_verification
 from cg_tree.metrics import covered_point_count, intersecting_edges
-from cg_tree.collision import AABB
 from cg_tree.saved_results import ResultSet
 from cg_tree.sca import METHODS
 
@@ -26,7 +25,7 @@ def main():
     results=ResultSet(args.results)
     checked=0
     for (scene,seed),saved in results.saved.items():
-        obstacles=tuple(AABB(tuple(lo),tuple(hi)) for lo,hi in saved.obstacles)
+        obstacles=saved.boxes
         for method,tree in saved.trees.items():
             assert len(tree.nodes)==saved.seed_node_count+int(tree.batches.sum())
             assert np.all(tree.edges[:,0]<tree.edges[:,1])
