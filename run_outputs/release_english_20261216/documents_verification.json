@@ -1,0 +1,11 @@
+{
+  "pdf_pages": 14,
+  "ppt_slides": 17,
+  "table_cells_checked": 162,
+  "all_unchanged_numeric_cells_equal": true,
+  "no_chinese_in_editable_slide_text": true,
+  "speaker_notes_checked": 17,
+  "pdf_sha256": "cb8959a06e1d766e641e298b6ae44666e8611d69fb40f17f145b3f1be07f46f9",
+  "ppt_sha256": "727ee1b0c4724cf11c2bc8ca7492faafe9f8716f04c1a0bc297f783bbf086bed",
+  "native_powerpoint_tested": false
+}

@@ -1,0 +1,551 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "受限庭院中的\n程序化树木生成"
+      },
+      {
+        "name": "Subtitle",
+        "text": "有限的局部改向，何时比直接拒绝更有效？"
+      },
+      {
+        "name": "Course",
+        "text": "计算机图形学期末项目"
+      },
+      {
+        "name": "Authors",
+        "text": "Zhang Peng / Liu Weihan / Xu Shiwen"
+      },
+      {
+        "name": "Date",
+        "text": "2026-12-10"
+      },
+      {}
+    ],
+    "notes": {
+      "text": "Notes\n我们研究墙边和狭窄庭院里的程序化树木生成。核心问题不是让每根枝条都继续生长，而是在相同无碰撞约束下，有限的局部改向是否比直接拒绝更充分地利用目标空间。下面依次介绍方法、公平对照、结果与代价。\n\n\nSources\nCG_Final_Project_Proposal.pdf"
+    }
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "三种方法只改变碰撞后的处理"
+      },
+      {
+        "name": "Subtitle",
+        "text": "共享三维 SCA、初始主干、吸引点、步长和重复端点过滤"
+      },
+      {
+        "name": "Source footnote",
+        "text": "依据：Proposal；cg_tree/sca.py、collision.py"
+      },
+      {
+        "text": "方法\t没有碰撞\t原方向碰撞\nM0 基本 SCA\t追加原始枝段\t仍追加原始枝段\nM1 碰撞拒绝\t追加原始枝段\t拒绝该提案\nM2 局部改向\t追加原始枝段\t尝试首个可行方向"
+      },
+      {
+        "name": "Candidate rule",
+        "text": "候选：15° / 30° / 45° / 60° × 8 方位，共 32 个；步长始终为 0.22"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n三种方法都从同一主干出发，吸引点被分配给附近最近节点，节点沿合成方向提出固定长度枝段。M0 直接添加，M1 遇墙拒绝，M2 遇墙才尝试改向。\n碰撞检查覆盖整个线段，边界接触也算碰撞。M2 按四个偏转角、每角八个方位检查，接受第一个无碰撞候选，而不是评价所有方向后选择覆盖率最高者。独立评价点不参与生长。\n\n\nSources\nCG_Final_Project_Proposal.pdf\ncode/cg_tree/sca.py\ncode/cg_tree/collision.py"
+    }
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "同一输入配对，独立评价覆盖"
+      },
+      {
+        "name": "Subtitle",
+        "text": "原三场景各 30 个种子；主实验共 270 组"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：主实验 protocol.json；statistics/protocol.json"
+      },
+      {
+        "text": "项目\t固定设置\n共同输入\t9 节点主干；600 吸引点；相同障碍物\n生长参数\t步长 0.22；影响 1.12；移除 0.38；上限 120 轮\n覆盖评价\t5,000 个独立墙外评价点；主距离 0.30\n时间与统计\t预热 + 3 次取中位数；20,000 次配对 bootstrap"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n每个场景使用 seed 42 和 0 到 28，共三十个种子。每个种子内三个方法共用输入；五千个评价点与六百个吸引点独立，且评价点位于墙外。\n覆盖衡量评价点是否靠近输出线段，主距离是零点三，并包含初始主干。时间只测生成，预热后测三次取中位数。区间按种子配对重采样两万次，不能解释为对所有庭院布局的保证。\n\n\nSources\nrun_outputs/final_20261209/protocol.json\nrun_outputs/final_20261209/statistics/protocol.json"
+    }
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 3,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "第 28 个候选首次绕开墙面"
+      },
+      {
+        "name": "Subtitle",
+        "text": "原狭窄场景，seed 42，第 6 轮，父节点 15"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：决策记录与实际查看器截图；共 24,542 次事件已核验"
+      },
+      {},
+      {
+        "name": "Decision result",
+        "text": "候选 1–27\n被墙阻挡\n\n候选 28\n偏转 60°，方位 135°\n接受为节点 20"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n这里展示一次真实决策。原方向穿墙，前二十七个候选都被阻挡。第一个可行候选是第二十八个，偏转六十度、方位一百三十五度，最终接受为节点二十。\n还有所有候选都失败的事件，以及几何可行但因重复端点被拒绝的事件。我们核验了全部九十个场景与种子的两万四千五百四十二次事件，重放结果与旧骨架一致。\n\n\nSources\nrun_outputs/followup_20261209/verification.json\nrun_outputs/followup_20261209/screenshots/narrow_seed42_accepted_shown28.png"
+    }
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 4,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "原布局的平均覆盖收益尚不稳定"
+      },
+      {
+        "name": "Subtitle",
+        "text": "M1 与 M2 的 180 组新增中心线均零相交"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：主实验 summary.csv；statistics/paired_intervals.csv"
+      },
+      {
+        "text": "场景\tM2 − M1 （百分点）\t95% 配对区间\t改善 / 下降\n开阔\t+0.000\t[+0.000, +0.000]\t0 / 0\n单墙\t+0.539\t[-0.230, +1.263]\t19 / 11\n狭窄\t+0.281\t[-0.601, +1.150]\t14 / 16"
+      },
+      {
+        "name": "Interpretation",
+        "text": "区间包含零：当前证据不足以确认稳定的平均覆盖收益"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n开阔场景三个方法输出一致。单墙和狭窄场景中，M0 分别有四百三十七和一千一百四十条穿墙新增段，而 M1 和 M2 都是零。\n但无碰撞不等于覆盖更高。M2 在单墙平均提高零点五三九个百分点，狭窄提高零点二八一个百分点。两个区间均包含零，改善和下降种子也同时存在，因此不能宣布普遍优越。\n\n\nSources\nrun_outputs/final_20261209/summary.csv\nrun_outputs/final_20261209/statistics/paired_intervals.csv"
+    }
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 5,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "覆盖结论取决于评价尺度"
+      },
+      {
+        "name": "Subtitle",
+        "text": "同一批骨架，改变点到线段的覆盖距离；没有重新生长"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：主实验 analysis/sensitivity.csv；正负案例空间差异图"
+      },
+      {
+        "text": "评价距离\t单墙差值（百分点）\t狭窄差值（百分点）\n0.20\t-0.324\t-0.711\n0.30\t+0.539\t+0.281\n0.40\t+0.337\t+0.567"
+      },
+      {
+        "name": "Case examples",
+        "text": "改善案例：狭窄 seed 2，+3.36 个百分点\n下降案例：单墙 seed 5，−5.04 个百分点"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n同一棵树是否覆盖一个评价点，取决于允许的距离。将距离从零点三改为零点二，两个受限场景的平均覆盖差都转为负值。这个分析只是重新评价旧骨架，没有用评价点调整算法。\n空间上也存在得失：狭窄 seed 2 提高三点三六个百分点，单墙 seed 5 下降五点零四个百分点。改向会改变后续节点和吸引点竞争，局部继续生长不保证整体覆盖增加。\n\n\nSources\nrun_outputs/final_20261209/analysis/sensitivity.csv\nrun_outputs/final_20261209/analysis/narrow_seed2_coverage.png\nrun_outputs/final_20261209/analysis/one-wall_seed5_coverage.png"
+    }
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "净宽 0.60 时观察到较大覆盖收益"
+      },
+      {
+        "name": "Subtitle",
+        "text": "预先固定三档净宽，其他参数不变；每档仍为 30 个配对种子"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：宽度实验 summary.csv；statistics/paired_intervals.csv"
+      },
+      {
+        "text": "净宽\tM1 / M2 覆盖率（%）\t覆盖差（百分点）\t95% 配对区间\n0.60\t44.963 / 69.127\t+24.164\t[+14.103, +34.562]\n0.84\t69.317 / 69.597\t+0.281\t[-0.601, +1.150]\n1.20\t70.706 / 71.279\t+0.573\t[-0.679, +1.717]"
+      },
+      {
+        "name": "All seeds retained",
+        "text": "0.60：23 个改善，7 个下降；本批 M1/M2 共 180 组零相交"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n为研究适用条件，我们在运行前固定零点六、零点八四和一点二三档通道净宽。零点八四是原狭窄布局的复测，不能当成新增独立样本。\n零点六的平均覆盖差为二十四点一六四个百分点，区间不含零，二十三个种子改善、七个下降。其他两档区间包含零。这个发现只支持当前更窄双墙布局下的收益，不能从三个单独区间直接断言宽度间差异显著。\n\n\nSources\nrun_outputs/width_study_20261209/summary.csv\nrun_outputs/width_study_20261209/statistics/paired_intervals.csv\nrun_outputs/width_study_20261209/baseline_equivalence.json"
+    }
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 7,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "更窄通道中，直接拒绝可能提前停滞"
+      },
+      {
+        "name": "Subtitle",
+        "text": "净宽 0.60，seed 12，事后选择的最低 M1 覆盖案例"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：宽度实验 diagnostics/；全部 30 个种子均纳入统计"
+      },
+      {},
+      {
+        "name": "Coverage comparison",
+        "text": "M1 覆盖率\n5.22%\n\nM2 覆盖率\n67.76%"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n这个例子是查看结果后选择的最低 M1 覆盖案例，不能代表平均效果。M1 只新增十九段，十二轮后停止，最后八个非零原始提案全部碰撞，仍剩五百三十九个吸引点。M2 则继续生成到三十二轮。\n全体结果中，按事后选定的百分之二十阈值，M1 有十二个低覆盖种子，其中九个最后仍有非零提案且全部被墙阻挡。因此这是对停滞机制的诊断，而不是预先注册的额外假设检验。\n\n\nSources\nrun_outputs/width_study_20261209/diagnostics/REPORT.md\ndeliverables/foliage/corridor060_seed12_leaves_round32.png"
+    }
+  },
+  {
+    "id": "sl/udsvah03",
+    "index": 8,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "改向有时间成本，批量判交能降低开销"
+      },
+      {
+        "name": "Subtitle",
+        "text": "方法比较与实现优化属于不同实验批次"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：主实验 summary.csv；development/performance_summary.csv"
+      },
+      {
+        "name": "Panel heading current",
+        "text": "当前 M1 与 M2：30 个种子"
+      },
+      {
+        "text": "场景\tM1 时间（ms）\tM2 时间（ms）\tM2 / M1\n单墙\t8.83\t38.56\t4.4×\n狭窄\t14.11\t169.86\t12.0×"
+      },
+      {
+        "name": "Panel heading optimized",
+        "text": "M2 实现优化前后：独立的 10 种子批次"
+      },
+      {
+        "text": "场景\t优化前 M2（ms）\t优化后 M2（ms）\t均值时间比\n开阔\t5.50\t5.51\t1.00×\n单墙\t77.09\t33.63\t2.29×\n狭窄\t317.00\t149.15\t2.13×"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n主实验中，M2 在单墙和狭窄场景分别约为 M1 时间的四点四倍和十二倍。这个成本来自候选搜索，即使最终覆盖提升很小也可能存在。\n另一方面，批量候选判交优化让 M2 自身在十种子性能批次中加速约二点二九倍和二点一三倍，输出数组完全一致。下面两张表分别比较不同方法和同一方法优化前后，不能将加速倍数当作 M2 比 M1 更快。\n\n\nSources\nrun_outputs/final_20261209/summary.csv\nrun_outputs/development/performance_summary.csv"
+    }
+  },
+  {
+    "id": "sl/m90b6t0r",
+    "index": 9,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "M2+ 评分未带来稳定的覆盖提升"
+      },
+      {
+        "name": "Subtitle",
+        "text": "新种子 100–129，四布局、两方法，共 240 组运行"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：M2+ 运行前协议与配对实验"
+      },
+      {
+        "text": "场景\tM2+ − M2（百分点）\t95% 配对区间\t时间差（ms）\n单墙\t+0.317\t[-0.206, +0.844]\t+0.82\n净宽 0.84\t-0.141\t[-0.863, +0.563]\t+11.54\n净宽 0.60\t+0.050\t[-0.569, +0.666]\t+11.78"
+      },
+      {
+        "name": "Variant decision",
+        "text": "保留原 M2：局部距离评分尚不能稳定改善最终空间覆盖"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n我们进一步检验了一个固定评分规则：在相同无碰撞候选中，选择到当前父节点分配的活动吸引点平均距离最小的端点。同分沿用原顺序，评价点不参与生成。规则在运行新种子前固定。\n三个受限布局的覆盖差区间都包含零，次级评价距离也没有稳定收益证据，两种狭窄布局还增加约十一到十二毫秒。因此我们保留原始 M2 为默认方法，保留这个负结果。区间含零不等于证明两种方法等效。\n\n\nSources\nM2PLUS_PROTOCOL.md\nrun_outputs/m2plus_20261209/paired_intervals.csv\nrun_outputs/m2plus_20261209/sensitivity_summary.csv"
+    }
+  },
+  {
+    "id": "sl/jetc3ut0",
+    "index": 10,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "三个不对称布局检验更广的适用范围"
+      },
+      {
+        "name": "Subtitle",
+        "text": "规则和坐标在运行前固定，新种子 200–229，连同开阔对照共 360 组"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：ASYMMETRIC_PROTOCOL.md；新布局 protocol.json"
+      },
+      {
+        "name": "Panel heading 0",
+        "text": "错位双墙"
+      },
+      {
+        "name": "Canopy projection 0"
+      },
+      {
+        "name": "Wall 0-0"
+      },
+      {
+        "name": "Wall 0-1"
+      },
+      {
+        "name": "Trunk 0"
+      },
+      {
+        "name": "Layout explanation 0",
+        "text": "两侧出口沿 y 方向错位"
+      },
+      {
+        "name": "Panel heading 1",
+        "text": "L 形墙角"
+      },
+      {
+        "name": "Canopy projection 1"
+      },
+      {
+        "name": "Wall 1-0"
+      },
+      {
+        "name": "Wall 1-1"
+      },
+      {
+        "name": "Trunk 1"
+      },
+      {
+        "name": "Layout explanation 1",
+        "text": "两面相邻墙限制不同方向"
+      },
+      {
+        "name": "Panel heading 2",
+        "text": "局部悬空遮挡"
+      },
+      {
+        "name": "Canopy projection 2"
+      },
+      {
+        "name": "Wall 2-0"
+      },
+      {
+        "name": "Trunk 2"
+      },
+      {
+        "name": "Layout explanation 2",
+        "text": "屏障高度 z = 2.30–4.20"
+      },
+      {
+        "name": "Projection note",
+        "text": "俯视投影示意：黑点为初始树干，灰色为障碍范围，浅绿为目标树冠"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n前面的宽度变化仍是对称双墙。这次另设左右出口错位、两面相邻墙和局部悬空屏障，保持方法和生长参数不变。\n种子二百到二百二十九此前没有参与方法开发。每个布局内部三方法共享输入和独立评价点，所有结果都保留，图片种子也提前固定。\n\n\nSources\nASYMMETRIC_PROTOCOL.md\nrun_outputs/asymmetric_20261210/protocol.json"
+    }
+  },
+  {
+    "id": "sl/8f2psfyx",
+    "index": 11,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "新布局未显示稳定的平均覆盖收益"
+      },
+      {
+        "name": "Subtitle",
+        "text": "主评价距离 0.30，每个布局 30 对种子，差值均为 M2−M1"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：新布局 statistics/paired_intervals.csv；各区间未作多重比较校正"
+      },
+      {
+        "text": "布局\t覆盖差（百分点）\t95% 配对区间\t改善 / 下降\t耗时差（ms）\n错位双墙\t+0.359\t[-0.405, +1.088]\t17 / 13\t+73.53\nL 形墙角\t+0.219\t[-0.491, +0.959]\t16 / 14\t+58.91\n局部遮挡\t+0.386\t[-0.359, +1.126]\t17 / 13\t+12.28"
+      },
+      {
+        "name": "Collision result",
+        "text": "M1 / M2：240 组新增中心线均零相交"
+      },
+      {
+        "name": "Coverage interpretation",
+        "text": "每个布局仍有 13–14 个下降样本，改向的时间成本需要一并衡量"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n三个平均覆盖差都略为正，但三个区间全部跨过零，每个布局有十三到十四个下降样本。因此仍不能确认稳定的平均收益。\nM1 和 M2 的二百四十组新增中心线保持零相交。与此同时，M2 平均增加约七十四、五十九和十二毫秒。次级距离零点四的错位双墙区间略正，但零点二下均值为负，说明尺度仍影响结论。\n\n\nSources\nrun_outputs/asymmetric_20261210/statistics/paired_intervals.csv\nrun_outputs/asymmetric_20261210/summary.csv\nrun_outputs/asymmetric_20261210/sensitivity_summary.csv"
+    }
+  },
+  {
+    "id": "sl/hgzapcr6",
+    "index": 12,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "叶片让树冠形态更直观"
+      },
+      {
+        "name": "Subtitle",
+        "text": "程序化叶面依附可见末梢，独立评价仍使用存档中心线"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：实际 OpenGL 渲染与叶片展示核验"
+      },
+      {},
+      {
+        "name": "Foliage controls",
+        "text": "单树 / 三方法同视角\n\n三档疏密，可随时隐藏\n\n叶片随可见末梢出现\n\n骨架与定量指标保持一致"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n每片叶由折叠叶面和叶柄组成，形态来自当前可见的枝条。我们提供稀疏、自然和茂密三档密度，以及单树和三方法对照视角。叶片只用于呈现，切换密度不会改变覆盖率。\n播放时可以观察存档枝条逐轮生长，也可以使用平滑过渡。分析碰撞和覆盖时关闭 Leaves 或 Garden view，恢复骨架。靠墙叶片的省略属于显示过滤，不能把它解释为实体树木的碰撞验证。\n\n\nSources\ndeliverables/FOLIAGE_SHOWCASE.md\nrun_outputs/foliage_20261210/render_verification.json\nrun_outputs/foliage_20261210/media_verification.json"
+    }
+  },
+  {
+    "id": "sl/6lsnupw7",
+    "index": 13,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "验证覆盖中心线，结论限定于测试布局"
+      },
+      {
+        "name": "Subtitle",
+        "text": "保留负结果、原始存档和独立评价，明确显示与计算的区别"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：实验核验日志与显示层测试"
+      },
+      {
+        "name": "Panel heading verified",
+        "text": "已验证"
+      },
+      {
+        "name": "Verified scope",
+        "text": "32 项算法、统计与显示测试\n新增 360 组新布局指标与重放核验\n120 组输入符合预定协议\n60 秒视频逐帧来源核对"
+      },
+      {
+        "name": "Panel heading limits",
+        "text": "适用边界"
+      },
+      {
+        "name": "Limits",
+        "text": "轴对齐箱体与有限参数组合\n覆盖率随评价距离变化\n显示粗细和叶片未参与指标\n未验证生物力学与真实叶面积"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n本次新增三百六十组指标重算和确定性重放。所有节点、父节点、轮次批次和剩余吸引点都与保存结果一致，一百二十组输入符合预先固定的协议。\n这些检查验证了实现与实验记录的一致性。当前仍以中心线计算碰撞，实体枝条增粗和叶面积不在结论范围内。\n\n\nSources\nrun_outputs/asymmetric_20261210/verification.json\nrun_outputs/asymmetric_20261210/input_replay_verification.json\nrun_outputs/tour_20261210/unittest.log\nrun_outputs/tour_20261210/media_verification.json"
+    }
+  },
+  {
+    "id": "sl/vaxsvy10",
+    "index": 14,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "一分钟看完生长、改向与停滞"
+      },
+      {
+        "name": "Subtitle",
+        "text": "同一存档自动串联六幕，保留成功和失败事件"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：一分钟自动演示及其帧表；停滞案例为事后选取的 seed 12"
+      },
+      {},
+      {
+        "name": "Tour timeline",
+        "text": "00–08 秒　开阔一致性\n08–18 秒　碰撞对比\n18–28 秒　首个可行改向\n28–36 秒　所有候选受阻\n36–52 秒　同步生长\n52–60 秒　提前停滞案例"
+      },
+      {
+        "name": "Playback entry",
+        "text": "播放本目录 media/guided_demo.mp4，或运行项目根目录 start_guided_demo.cmd"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n下面播放一分钟导览。注意两个区别：改向并非每次成功，最后的明显改善案例也不代表所有种子。视频结束后回到结论页。\n\n\nSources\ndeliverables/tour_20261210/README.md\nrun_outputs/tour_20261210/media_verification.json"
+    }
+  },
+  {
+    "id": "sl/gny5sjyp",
+    "index": 15,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "墙体遮挡会改变部分覆盖结论"
+      },
+      {
+        "name": "Subtitle",
+        "text": "同一批树与评价点，覆盖距离 0.30，差值为 M2−M1"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：墙体遮挡敏感性分析，各布局 30 个配对种子"
+      },
+      {
+        "text": "布局\t原覆盖差\t遮挡覆盖差\t遮挡 95% 区间\n单墙\t+0.539\t-0.545\t[-1.346, +0.213]\n净宽 0.84\t+0.281\t-3.461\t[-4.373, -2.529]\n净宽 0.60\t+24.164\t+19.844\t[+9.989, +30.003]\n净宽 1.20\t+0.573\t-2.976\t[-4.244, -1.817]\n错位双墙\t+0.359\t-2.680\t[-3.449, -1.939]\nL 形墙角\t+0.219\t-1.645\t[-2.337, -0.903]\n悬空遮挡\t+0.386\t-0.433\t[-1.173, +0.299]"
+      },
+      {
+        "name": "Interpretation",
+        "text": "净宽 0.60 仍为正差，多个布局的覆盖差转负。单位：百分点。"
+      },
+      {
+        "name": "Qualification",
+        "text": "事后敏感性分析，未作多重比较校正；最近点可见性是保守近似。"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n原指标只看距离，隔墙但足够近的评价点也算覆盖。补充定义还要求评价点到每条枝段最近点的连线不碰墙，任一合格枝段即可。\n同一批存档重新评价。净宽 0.60 的差值仍为正，而净宽 0.84 转负；不同布局对指标定义的敏感程度不同。\n该分析为事后探索，未做多重比较校正。仅检查每条枝段的最近点，未搜索更远的可见位置，因此是保守近似。\n\n\nSources\nrun_outputs/review_20261214/README.md\nrun_outputs/review_20261214/final_20261209/summary.csv\nrun_outputs/review_20261214/width_study_20261209/summary.csv\nrun_outputs/review_20261214/asymmetric_20261210/summary.csv"
+    }
+  },
+  {
+    "id": "sl/14bup87q",
+    "index": 16,
+    "elements": [
+      {
+        "name": "Title",
+        "text": "局部改向的价值取决于空间约束"
+      },
+      {
+        "name": "Subtitle",
+        "text": "原布局和三个新布局收益不稳定，更窄通道可缓解部分停滞"
+      },
+      {
+        "name": "Source footnote",
+        "text": "来源：主实验、宽度实验、新布局配对统计与 M2+ 对照"
+      },
+      {
+        "name": "Demonstration order",
+        "text": "线段约束有效控制测试布局中的新增穿墙\n\n覆盖收益依赖布局、随机输入和评价方式\n\n遮挡分析显示部分布局差值转负"
+      },
+      {
+        "name": "Handoff",
+        "text": "后续研究：定义枝条半径约束，固定新协议后用新种子验证"
+      }
+    ],
+    "notes": {
+      "text": "Notes\n中心线避障在测试中有效。极窄通道中观察到的收益随覆盖定义改变，但在遮挡分析中仍为正；部分其他布局则转负。\n遮挡分析属于事后探索，不能替代预先固定的原指标。下一步可定义包含枝条半径的碰撞规则并使用新种子。\n\n\nSources\nrun_outputs/review_20261214/README.md\nrun_outputs/width_study_20261209/REPORT.md\nrun_outputs/asymmetric_20261210/REPORT.md"
+    }
+  }
+]

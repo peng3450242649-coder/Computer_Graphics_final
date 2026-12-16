@@ -1,0 +1,13 @@
+{
+  "pdf_pages": 14,
+  "ppt_slides": 17,
+  "source_csv_rows": 7,
+  "ppt_table_cells_verified": 32,
+  "pdf_table_values_verified": true,
+  "notes_checked": 17,
+  "video_copy_verified": true,
+  "package_validation_passed": true,
+  "powerpoint_rehearsal_tested": false,
+  "pdf_sha256": "da1a92e78ae6e3b6c9f410ceb3bdc95eb79731f6af09dbe90babba625a66a09d",
+  "ppt_sha256": "44ebe273d07eff75024a3a68b4272b93e25295a62b8b8e688f1f5822b028616b"
+}

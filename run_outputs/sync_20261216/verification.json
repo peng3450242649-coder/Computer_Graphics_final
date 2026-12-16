@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "source_commit": "7c54cab98377320102d0543232f901e712dab5da",
+  "previous_commit": "a48b97178c0569e21298f0914658cea6246bf87d",
+  "synced_files": 55,
+  "local_conflicts": 0,
+  "backup": "tmp/update_20261216/before",
+  "unit_tests": 39,
+  "unit_test_seconds": 2.294,
+  "launcher_help_passed": true,
+  "guide_links_checked": 12,
+  "full_experiments_rerun": false,
+  "gui_retested": false,
+  "existing_pdf_ppt_include_new_occlusion_analysis": false
+}
